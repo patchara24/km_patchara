@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher KMS | นางสาวพัชรา ทาเอื้อ - โรงเรียนนครสวรรค์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif']
+                    },
+                    colors: {
+                        kmsPurple: { 50: '#FAF6FB', 100: '#F4ECF7', 200: '#E7D8EF', 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE', 600: '#814297', 700: '#742B90', 800: '#5B2072', 900: '#431853', 950: '#2A0F35' },
+                        kmsGold: { 300: '#FDE68A', 400: '#FBBF24', 500: '#F59E0B' },
+                        nsPurple: { 50: '#F5F3FF', 100: '#EDE9FE', 200: '#DDD6FE', 500: '#8B5CF6', 600: '#7C3AED', 700: '#6D28D9', 800: '#5B21B6', 900: '#4C1D95' },
+                        nsGold: { 50: '#FFFBEB', 100: '#FEF3C7', 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' }
+                    },
+                    boxShadow: {
+                        'kms-card': '0 4px 20px -2px rgba(116, 43, 144, 0.08)',
+                        'kms-pill': '0 4px 12px rgba(116, 43, 144, 0.28)',
+                        '2xs': '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { background: linear-gradient(180deg, #FAF6FB 0%, #FCFAFD 45%, #F1E8F4 100%); color: #1E293B; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F4ECF7; }
+        ::-webkit-scrollbar-thumb { background: #9A5DAE; border-radius: 10px; }
+        .section-header-gradient { background: linear-gradient(90deg, #742B90 0%, #8D4AA2 70%, #A56AB7 100%); }
+        .footer-wave-bg { background: linear-gradient(100deg, #742B90 0%, #8D4AA2 48%, #A56AB7 100%); }
+        @media print { .no-print { display: none !important; } body { background: white !important; } }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- STICKY TOP NAVIGATION -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-purple-200/80 shadow-sm sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-2 overflow-x-auto gap-1.5 text-xs sm:text-sm font-semibold">
+                <button onclick="navigateSection('home')" id="topNav-home" class="top-nav-btn flex items-center gap-1.5 px-4 py-2 rounded-full bg-kmsPurple-700 text-white shadow-kms-pill shrink-0 transition">
+                    <i data-lucide="home" class="w-4 h-4"></i><span>หน้าแรก</span>
+                </button>
+                <span class="text-purple-200 select-none">|</span>
+                <button onclick="navigateSection('pa_summary')" id="topNav-pa_summary" class="top-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-kmsPurple-900 hover:bg-purple-50 shrink-0 transition">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 text-kmsPurple-600"></i><span>Dashboard ภาพรวม</span>
+                </button>
+                <span class="text-purple-200 select-none">|</span>
+                <button onclick="navigateSection('duties')" id="topNav-duties" class="top-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-kmsPurple-900 hover:bg-purple-50 shrink-0 transition">
+                    <i data-lucide="layers" class="w-4 h-4 text-kmsPurple-600"></i><span>หมวดหมู่ภาระงาน 5 หมวด</span>
+                </button>
+                <span class="text-purple-200 select-none">|</span>
+                <button onclick="navigateSection('timetable')" id="topNav-timetable" class="top-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-kmsPurple-900 hover:bg-purple-50 shrink-0 transition">
+                    <i data-lucide="calendar-days" class="w-4 h-4 text-kmsPurple-600"></i><span>ตารางการสอน</span>
+                </button>
+                <span class="text-purple-200 select-none">|</span>
+                <button onclick="navigateSection('profile')" id="topNav-profile" class="top-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-kmsPurple-900 hover:bg-purple-50 shrink-0 transition">
+                    <i data-lucide="user-square-2" class="w-4 h-4 text-kmsPurple-600"></i><span>ข้อมูลครูผู้สอน</span>
+                </button>
+                <span class="text-purple-200 select-none">|</span>
+                <div class="relative flex-1 md:w-64 min-w-[160px] shrink-0">
+                    <input type="text" id="globalSearchInput" oninput="handleGlobalSearch()" placeholder="ค้นหาข้อมูลทั้ง 5 หมวดหมู่..." class="w-full pl-4 pr-9 py-1.5 rounded-full bg-purple-50/70 border border-purple-200 text-slate-800 text-xs sm:text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-kmsPurple-500">
+                    <i data-lucide="search" class="w-4 h-4 text-kmsPurple-700 absolute right-3 top-1/2 -translate-y-1/2"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT SIDEBAR -->
+            <aside class="lg:col-span-3 space-y-4 no-print">
+                <div class="bg-white rounded-2xl shadow-kms-card border-[1.5px] border-kmsPurple-400 overflow-hidden">
+                    <div class="section-header-gradient px-4 py-3 min-h-[52px] text-white flex items-center justify-between">
+                        <div class="flex items-center gap-2 font-bold text-base sm:text-lg">
+                            <i data-lucide="list" class="w-5 h-5 text-kmsGold-300"></i>
+                            <span>เมนูหลัก</span>
+                        </div>
+                        <button onclick="navigateSection('home')" title="กลับหน้าแรก" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/30 text-white transition">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="p-2.5 space-y-2.5 bg-kmsPurple-50/80">
+                        <div id="twelveTopicsSidebarList" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- Quick Access Card -->
+                <div class="bg-gradient-to-br from-kmsPurple-800 to-kmsPurple-950 rounded-2xl p-4 text-white shadow-md border border-purple-500/30">
+                    <div class="flex items-center gap-2 text-kmsGold-300 font-bold text-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>คลังข้อมูล Teacher KMS</span>
+                    </div>
+                    <p class="text-xs text-purple-200 mt-1 leading-relaxed">เข้าถึงแผนการสอน ผลงานนักเรียน สื่อการเรียนรู้ และเอกสารใน Google Drive</p>
+                    <a href="https://drive.google.com/drive/folders/1JzU4mtcXEM2ZDHTSdqS8wbbej-Ce7Mbs" target="_blank" rel="noopener noreferrer" class="mt-3 w-full py-2.5 px-3 bg-kmsGold-400 hover:bg-kmsGold-500 text-kmsPurple-950 font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="folder-open" class="w-4 h-4"></i> เปิดโฟลเดอร์ Google Drive
+                    </a>
+                </div>
+            </aside>
+
+            <!-- RIGHT CONTENT AREA -->
+            <div class="lg:col-span-9">
+
+                <!-- VIEW A: HOME DASHBOARD -->
+                <div id="homeDashboardView" class="space-y-6">
+                    <!-- ROW 1: ตารางสอนย่อแบบ Dynamic + ภาระงาน -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <div class="xl:col-span-8 bg-white rounded-2xl shadow-kms-card border border-purple-200/80 overflow-hidden flex flex-col">
+                            <div class="section-header-gradient px-4 py-3 min-h-[52px] text-white flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+                                    <i data-lucide="calendar-days" class="w-5 h-5 text-kmsGold-300"></i>
+                                    <span id="homeTimetableHeader">ตารางการสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button onclick="syncFromGoogleCloud()" title="ซิงค์ตารางสอนจาก Google Sheets" class="px-2.5 py-1 rounded-full bg-kmsGold-400 hover:bg-kmsGold-500 text-kmsPurple-950 text-xs font-bold transition flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>ซิงค์ชีต</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="homeMiniTimetableContainer" class="p-2.5 sm:p-3 flex-1"></div>
+                        </div>
+
+                        <div class="xl:col-span-4 bg-white rounded-2xl shadow-kms-card border border-purple-200/80 overflow-hidden flex flex-col">
+                            <div class="section-header-gradient px-4 py-3 min-h-[52px] text-white flex items-center justify-between">
+                                <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+                                    <i data-lucide="briefcase" class="w-5 h-5 text-kmsGold-300"></i>
+                                    <span>ภาระงาน / ข่าวประชาสัมพันธ์</span>
+                                </div>
+                            </div>
+                            <div id="newsListContainer" class="p-4 space-y-3 flex-1 max-h-[340px] overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2: ภาพกิจกรรมจาก Google Drive -->
+                    <div class="bg-white rounded-2xl shadow-kms-card border border-purple-200/80 overflow-hidden">
+                        <div class="section-header-gradient px-4 py-3 min-h-[52px] text-white flex items-center justify-between">
+                            <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+                                <i data-lucide="camera" class="w-5 h-5 text-kmsGold-300"></i>
+                                <span>ภาพกิจกรรม</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="randomizeActivityCovers()" title="สุ่มภาพหน้าปกอัลบั้มใหม่" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1">
+                                    <i data-lucide="shuffle" class="w-3 h-3 text-kmsGold-300"></i><span>สุ่มหน้าปก</span>
+                                </button>
+                                <a href="https://drive.google.com/drive/folders/1NkaasNsllImra6G4wGQfewpKmbolPP1C" target="_blank" rel="noopener noreferrer" class="text-xs text-kmsGold-300 hover:underline font-semibold">เปิด Drive &rarr;</a>
+                            </div>
+                        </div>
+                        <div id="activityGalleryGrid" class="p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- VIEW B: TOPIC / SECTION DETAIL VIEW -->
+                <div id="topicDetailView" class="hidden space-y-5">
+                    <div class="bg-white rounded-2xl shadow-kms-card border border-purple-200/80 overflow-hidden">
+                        <div class="section-header-gradient px-4 py-3 min-h-[52px] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span id="detailIcon" class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">🗓️</span>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span id="detailBadge" class="px-2 py-0.5 text-[11px] font-bold bg-kmsGold-400 text-kmsPurple-950 rounded-md">Teacher KMS</span>
+                                        <span class="text-xs text-purple-200">นางสาวพัชรา ทาเอื้อ • โรงเรียนนครสวรรค์</span>
+                                    </div>
+                                    <h2 id="detailTitle" class="text-lg sm:text-xl font-bold mt-0.5">หัวข้อ</h2>
+                                    <p id="detailSubtitle" class="text-xs text-purple-100">รายละเอียด</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 no-print">
+                                <button onclick="navigateSection('home')" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1">
+                                    <i data-lucide="arrow-left" class="w-4 h-4"></i> กลับหน้าแรก
+                                </button>
+                                <button id="detailPrimaryActionBtn" class="hidden"></button>
+                            </div>
+                        </div>
+                        <div id="detailContentBody" class="p-4 sm:p-5"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER WAVE BANNER -->
+    <footer class="footer-wave-bg text-white mt-8 relative overflow-hidden no-print">
+        <div class="w-full overflow-hidden leading-none bg-[#F1E8F4]">
+            <svg class="relative block w-full h-6 sm:h-9" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0 C320,110 880,-20 1200,85 L1200,120 L0,120 Z" fill="#742B90"></path>
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <p class="text-lg sm:text-2xl font-bold italic tracking-wide text-white drop-shadow">
+                        <span class="text-kmsGold-300">“</span> พัฒนาตน พัฒนางาน สู่การพัฒนาผู้เรียน <span class="text-kmsGold-300">”</span>
+                    </p>
+                    <p class="text-xs text-purple-200 mt-1">ระบบจัดการความรู้ครู (Teacher KMS) • นางสาวพัชรา ทาเอื้อ • โรงเรียนนครสวรรค์</p>
+                </div>
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <button onclick="navigateSection('achievement')" class="group flex flex-col items-center gap-1.5">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-kmsPurple-800 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:bg-kmsGold-400 transition"><i data-lucide="book-open-check" class="w-6 h-6"></i></div>
+                        <span class="text-xs font-bold text-white">ผลงาน</span>
+                    </button>
+                    <button onclick="navigateSection('media')" class="group flex flex-col items-center gap-1.5">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-kmsPurple-800 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:bg-kmsGold-400 transition"><i data-lucide="folder-open" class="w-6 h-6"></i></div>
+                        <span class="text-xs font-bold text-white">คลังสื่อ</span>
+                    </button>
+                    <button onclick="navigateSection('tsar')" class="group flex flex-col items-center gap-1.5">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-kmsPurple-800 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:bg-kmsGold-400 transition"><i data-lucide="bar-chart-3" class="w-6 h-6"></i></div>
+                        <span class="text-xs font-bold text-white">รายงาน</span>
+                    </button>
+                    <button onclick="navigateSection('pa_summary')" class="group flex flex-col items-center gap-1.5">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-kmsPurple-800 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:bg-kmsGold-400 transition"><i data-lucide="layout-dashboard" class="w-6 h-6"></i></div>
+                        <span class="text-xs font-bold text-white">Dashboard</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-kmsPurple-900 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-purple-500/40 text-xs sm:text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-kmsGold-300 shrink-0"></i>
+            <span id="toastText"></span>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================================
+           1. UTILITIES & CONSTANTS
+           ============================================================================ */
+        const $ = (id) => document.getElementById(id);
+        const esc = (str) => String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+        const KEYS = {
+            KMS: 'ns_teacher_kms_patchara_v3_cloud',
+            TASKS: 'ns_school_patchara_tasks_v3_cloud',
+            TIMETABLE: 'ns_school_patchara_timetable_2569_v3_cloud'
+        };
+
+        const THAI_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+        const THAI_DAYS_FULL = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+        const JS_DAY_TO_KEY = { 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu', 5: 'fri' };
+
+        const SIDEBAR_GROUPS = [
+            {
+                id: 'cat_1',
+                title: 'หมวดที่ 1 การจัดการเรียนรู้',
+                icon: 'book-open',
+                items: [
+                    { id: 'curriculum', icon: '📘', title: 'รายงานการใช้หลักสูตร', short: 'รายงานการใช้หลักสูตร', desc: 'สรุปและประเมินผลการใช้หลักสูตรสถานศึกษา รายวิชาพื้นฐานและเพิ่มเติม กลุ่มสาระฯ สังคมศึกษา', color: 'bg-blue-50 text-blue-900 border-blue-200' },
+                    { id: 'lesson_plan', icon: '📚', title: 'แผนการจัดการเรียนรู้', short: 'แผนการจัดการเรียนรู้', desc: 'แผนการจัดการเรียนรู้เชิงรุก (Active Learning) และบันทึกหลังสอน รายวิชา ส22107 และ ส23105', color: 'bg-purple-50 text-purple-900 border-purple-200' },
+                    { id: 'media', icon: '🎓', title: 'สื่อและนวัตกรรม', short: 'สื่อและนวัตกรรม', desc: 'คลังสื่อการสอนดิจิทัล นวัตกรรมการเรียนรู้ ใบงาน Interactive และแหล่งเรียนรู้', color: 'bg-sky-50 text-sky-900 border-sky-200' },
+                    { id: 'supervision', icon: '👩‍🏫', title: 'การนิเทศสอน', short: 'การนิเทศสอน', desc: 'บันทึกการนิเทศการสอนภายในชั้นเรียน การสังเกตการสอน และสะท้อนผลการจัดการเรียนรู้', color: 'bg-indigo-50 text-indigo-900 border-indigo-200' },
+                    { id: 'research', icon: '🔬', title: 'วิจัยในชั้นเรียน', short: 'วิจัยในชั้นเรียน', desc: 'งานวิจัยเพื่อพัฒนาผู้เรียนและแก้ปัญหาการเรียนรู้ในรายวิชาสังคมศึกษา ศาสนา และวัฒนธรรม', color: 'bg-cyan-50 text-cyan-900 border-cyan-200' }
+                ]
+            },
+            {
+                id: 'cat_2',
+                title: 'หมวดที่ 2 การพัฒนาผู้เรียน',
+                icon: 'users',
+                items: [
+                    { id: 'competency', icon: '🌱', title: 'กิจกรรมเสริมสร้างสมรรถนะ', short: 'กิจกรรมเสริมสร้างสมรรถนะ', desc: 'กิจกรรมพัฒนาสมรรถนะสำคัญของผู้เรียน 5 ด้าน และกิจกรรมชุมนุม ภาคเรียนที่ 2/2569', color: 'bg-lime-50 text-lime-900 border-lime-200' },
+                    { id: 'characteristics', icon: '⭐', title: 'คุณลักษณะอันพึงประสงค์', short: 'คุณลักษณะอันพึงประสงค์', desc: 'การปลูกฝังและประเมินคุณลักษณะอันพึงประสงค์ 8 ประการ และกิจกรรมลูกเสือ-เนตรนารี ม.2', color: 'bg-yellow-50 text-yellow-900 border-yellow-200' },
+                    { id: 'achievement', icon: '🏆', title: 'ผลงานนักเรียน', short: 'ผลงานนักเรียน', desc: 'ชิ้นงาน โครงงาน ผลงานและผลลัพธ์การเรียนรู้ของนักเรียน และเกียรติบัตรรางวัลทางวิชาการ', color: 'bg-amber-50 text-amber-900 border-amber-200' },
+                    { id: 'student_care', icon: '🤝', title: 'ระบบดูแลช่วยเหลือนักเรียน', short: 'ระบบดูแลช่วยเหลือนักเรียน', desc: 'ระบบดูแลช่วยเหลือนักเรียน การคัดกรอง SDQ การเยี่ยมบ้าน กิจกรรมโฮมรูม และการให้คำปรึกษา', color: 'bg-emerald-50 text-emerald-900 border-emerald-200' }
+                ]
+            },
+            {
+                id: 'cat_3',
+                title: 'หมวดที่ 3 การพัฒนาวิชาชีพครู',
+                icon: 'award',
+                items: [
+                    { id: 'plc', icon: '🧩', title: 'PLC (ชุมชนแห่งการเรียนรู้)', short: 'PLC (ชุมชนแห่งการเรียนรู้)', desc: 'บันทึกการประชุมแลกเปลี่ยนเรียนรู้ทางวิชาชีพ กลุ่มสาระฯ สังคมศึกษา ศาสนา และวัฒนธรรม', color: 'bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200' },
+                    { id: 'self_dev', icon: '🎯', title: 'อบรม/สัมมนา/ศึกษาดูงาน', short: 'อบรม/สัมมนา/ศึกษาดูงาน', desc: 'บันทึกการเข้าร่วมอบรม สัมมนา ศึกษาดูงาน การพัฒนาตนเองตามแผนพัฒนาตนเองรายบุคคล (ID Plan)', color: 'bg-rose-50 text-rose-900 border-rose-200' }
+                ]
+            },
+            {
+                id: 'cat_4',
+                title: 'หมวดที่ 4 การประเมินและรายงานผล',
+                icon: 'bar-chart-3',
+                items: [
+                    { id: 'tsar', icon: '📊', title: 'T-SAR (รายงานการประเมินตนเอง)', short: 'T-SAR (รายงานการประเมินตนเอง)', desc: 'รายงานการประเมินตนเองของครูผู้สอน (Teacher Self-Assessment Report) ประจำปีการศึกษา 2569', color: 'bg-teal-50 text-teal-900 border-teal-200' },
+                    { id: 'performance_report', icon: '📑', title: 'รายงานผลการปฏิบัติงานและพัฒนาผู้เรียน', short: 'รายงานผลการปฏิบัติงานและพัฒนาผู้เรียน', desc: 'สรุปรายงานผลการปฏิบัติงานตามมาตรฐานตำแหน่ง และผลสัมฤทธิ์ทางการเรียน/ผลการพัฒนาผู้เรียน', color: 'bg-orange-50 text-orange-900 border-orange-200' }
+                ]
+            },
+            {
+                id: 'cat_5',
+                title: 'หมวดที่ 5 ข้อตกลงในการพัฒนางาน',
+                icon: 'file-check-2',
+                items: [
+                    { id: 'pa', icon: '📋', title: 'PA (ข้อตกลงการพัฒนางาน)', short: 'PA (ข้อตกลงการพัฒนางาน)', desc: 'แบบข้อตกลงในการพัฒนางาน (PA) งานตามมาตรฐานตำแหน่ง และประเด็นท้าทาย ระดับริเริ่ม พัฒนา', color: 'bg-violet-50 text-violet-900 border-violet-200' }
+                ]
+            }
+        ];
+
+        const TWELVE_TOPICS = SIDEBAR_GROUPS.flatMap(g => g.items.map(item => ({ ...item, groupId: g.id, groupTitle: g.title })));
+
+        const TT_CATEGORIES = [
+            { id: 'lesson_plan', name: 'แผนการจัดการเรียนรู้', short: 'แผนการสอน', bg: 'bg-purple-50', text: 'text-purple-800', border: 'border-purple-200' },
+            { id: 'supervision', name: 'นิเทศการสอน', short: 'นิเทศการสอน', bg: 'bg-indigo-50', text: 'text-indigo-800', border: 'border-indigo-200' },
+            { id: 'research', name: 'วิจัยในชั้นเรียน', short: 'วิจัยในชั้นเรียน', bg: 'bg-cyan-50', text: 'text-cyan-800', border: 'border-cyan-200' },
+            { id: 'media', name: 'สื่อการเรียนรู้', short: 'สื่อการเรียนรู้', bg: 'bg-sky-50', text: 'text-sky-800', border: 'border-sky-200' },
+            { id: 'achievement', name: 'ผลงานนักเรียน', short: 'ผลงานนักเรียน', bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200' },
+            { id: 'pa', name: 'ข้อตกลงในการพัฒนางาน (PA)', short: 'PA', bg: 'bg-violet-50', text: 'text-violet-800', border: 'border-violet-200' },
+            { id: 'student_care', name: 'ดูแลช่วยเหลือนักเรียน', short: 'ดูแลช่วยเหลือฯ', bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-200' },
+            { id: 'tsar', name: 'รายงานการประเมินตนเอง (T-SAR)', short: 'T-SAR', bg: 'bg-teal-50', text: 'text-teal-800', border: 'border-teal-200' },
+            { id: 'competency', name: 'กิจกรรมเสริมสร้างสมรรถนะ', short: 'เสริมสร้างสมรรถนะ', bg: 'bg-lime-50', text: 'text-lime-800', border: 'border-lime-200' },
+            { id: 'characteristics', name: 'คุณลักษณะอันพึงประสงค์', short: 'คุณลักษณะฯ', bg: 'bg-yellow-50', text: 'text-yellow-800', border: 'border-yellow-200' },
+            { id: 'plc', name: 'ชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC)', short: 'PLC', bg: 'bg-fuchsia-50', text: 'text-fuchsia-800', border: 'border-fuchsia-200' },
+            { id: 'curriculum', name: 'รายงานการใช้หลักสูตร', short: 'ใช้หลักสูตร', bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-200' },
+            { id: 'self_dev', name: 'การพัฒนาตนเองและวิชาชีพ (อบรม/สัมมนา/ศึกษาดูงาน)', short: 'พัฒนาตนเองฯ', bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-200' },
+            { id: 'performance_report', name: 'รายงานผลการปฏิบัติงานและผลการพัฒนาผู้เรียน', short: 'รายงานผลการปฏิบัติงานฯ', bg: 'bg-orange-50', text: 'text-orange-800', border: 'border-orange-200' },
+            { id: 'other_duty', name: 'งานพิเศษ / หน้าที่อื่นที่ได้รับมอบหมาย', short: 'งานพิเศษอื่นๆ', bg: 'bg-slate-50', text: 'text-slate-800', border: 'border-slate-200' }
+        ];
+
+        const PERIOD_TIMES = [
+            { num: 0, time: '07:40-08:35' }, { num: 1, time: '08:35-09:30' }, { num: 2, time: '09:30-10:25' },
+            { num: 3, time: '10:25-11:20' }, { num: 4, time: '11:20-12:15' }, { num: 5, time: '12:15-13:10' },
+            { num: 6, time: '13:10-14:05' }, { num: 7, time: '14:05-15:00' }, { num: 8, time: '15:00-15:55' }
+        ];
+
+        const WEEKDAYS_CONFIG = [
+            { key: 'mon', label: 'จันทร์', badgeColor: 'bg-yellow-100 text-yellow-900 border-yellow-300' },
+            { key: 'tue', label: 'อังคาร', badgeColor: 'bg-pink-100 text-pink-900 border-pink-300' },
+            { key: 'wed', label: 'พุธ', badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
+            { key: 'thu', label: 'พฤหัสบดี', badgeColor: 'bg-orange-100 text-orange-900 border-orange-300' },
+            { key: 'fri', label: 'ศุกร์', badgeColor: 'bg-sky-100 text-sky-900 border-sky-300' }
+        ];
+
+        const ACTIVITY_ROOT_FOLDER_ID = '1NkaasNsllImra6G4wGQfewpKmbolPP1C';
+        const ACTIVITY_API_URL = 'https://script.google.com/macros/s/AKfycbz9psn2Ttvk0K10zlnZKDJMovdWrUcB2EvpZY5Mp0g6OoIHx1uZYEvAK0LPzDV21GA/exec';
+        const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz9psn2Ttvk0K10zlnZKDJMovdWrUcB2EvpZY5Mp0g6OoIHx1uZYEvAK0LPzDV21GA/exec';
+
+        const createEmptyTimetable = () => ({ mon: {}, tue: {}, wed: {}, thu: {}, fri: {} });
+        const formatDateISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const parseDateISO = (dateStr) => {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        };
+        const formatThaiDate = (dateStr) => {
+            const dt = parseDateISO(dateStr);
+            return `วัน${THAI_DAYS_FULL[dt.getDay()]}ที่ ${dt.getDate()} ${THAI_MONTHS[dt.getMonth()]} ${dt.getFullYear() + 543}`;
+        };
+
+        /* ============================================================================
+           2. CENTRALIZED APPLICATION STATE
+           ============================================================================ */
+        const TODAY = new Date();
+        const state = {
+            currentTopicId: 'home',
+            activeTtView: 'timetable',
+            currentYear: TODAY.getFullYear(),
+            currentMonth: TODAY.getMonth(),
+            selectedDateStr: formatDateISO(TODAY),
+            kmsRecords: [],
+            ttTasks: [],
+            timetableData: createEmptyTimetable(),
+            activityAlbums: [],
+            activityAlbumsLoaded: false
+        };
+
+        /* ============================================================================
+           3. STORAGE MANAGEMENT
+           ============================================================================ */
+        function loadStorage() {
+            const read = (key, fallback) => {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback();
+                } catch {
+                    return fallback();
+                }
+            };
+            state.kmsRecords = read(KEYS.KMS, () => []);
+            state.timetableData = read(KEYS.TIMETABLE, createEmptyTimetable);
+            state.ttTasks = read(KEYS.TASKS, () => []);
+        }
+
+        function saveStorage() {
+            try {
+                localStorage.setItem(KEYS.KMS, JSON.stringify(state.kmsRecords));
+                localStorage.setItem(KEYS.TIMETABLE, JSON.stringify(state.timetableData));
+                localStorage.setItem(KEYS.TASKS, JSON.stringify(state.ttTasks));
+            } catch (e) {}
+        }
+
+        /* ============================================================================
+           4. TIMETABLE SHARED HELPERS & HOME DASHBOARD
+           ============================================================================ */
+        function countTotalTeachPeriods() {
+            let count = 0;
+            WEEKDAYS_CONFIG.forEach(d => {
+                Object.values(state.timetableData[d.key] || {}).forEach(s => {
+                    if (s?.type === 'teach') count++;
+                });
+            });
+            return count;
+        }
+
+        function formatSubjectCodeDisplay(code) {
+            const c = String(code ?? '').trim();
+            if (c.includes('ส23105') && !c.startsWith('📘')) return c.replace('ส23105', '📘ส23105');
+            if (c.includes('ส22107') && !c.startsWith('📗')) return c.replace('ส22107', '📗ส22107');
+            if (c.includes('ส20232') && !c.startsWith('📙')) return c.replace('ส20232', '📙 ส20232');
+            return c;
+        }
+
+        function getSubjectLegendHTML(compact = false) {
+            const cls = compact
+                ? 'px-1.5 py-0.5 rounded font-medium border'
+                : 'px-2.5 py-1 rounded-lg font-medium border';
+            return `
+                <div class="flex flex-wrap items-center ${compact ? 'gap-1' : 'gap-2'}">
+                    <span class="${cls} bg-purple-50 text-nsPurple-900 border-purple-200">📘ส23105 (ม.3)</span>
+                    <span class="${cls} bg-indigo-50 text-indigo-900 border-indigo-200">📗ส22107 (ม.2)</span>
+                    <span class="${cls} bg-amber-50 text-amber-900 border-amber-200">📙 ส20232</span>
+                    <span class="${cls} bg-emerald-50 text-emerald-900 border-emerald-200">🌱 กิจกรรม / โฮมรูม / ชุมนุม / ลูกเสือ</span>
+                </div>`;
+        }
+
+        function getSlotCellStyle(slot) {
+            if (slot.type === 'activity') return 'bg-emerald-50/90 text-emerald-950';
+            const codeStr = String(slot.code || '');
+            if (codeStr.includes('23105')) return 'bg-purple-50 text-nsPurple-950';
+            if (codeStr.includes('22107')) return 'bg-indigo-50 text-indigo-950';
+            return 'bg-amber-50 text-amber-950';
+        }
+
+        function renderTimetableRowsHTML(compact = false) {
+            const tdPad = compact ? 'px-0.5 py-1 align-middle break-words' : 'px-1 py-1.5';
+            const codeSize = compact ? 'text-[9px] sm:text-[10px]' : 'text-[10px] sm:text-xs';
+            const classSize = compact ? 'text-[8px] sm:text-[9px]' : 'text-[9px] sm:text-[10px] mt-0.5';
+            const roomCls = compact
+                ? 'inline-block mt-0.5 px-1 rounded bg-white/85 text-[8px] font-bold leading-tight shadow-2xs'
+                : 'inline-block mt-0.5 px-1.5 py-0.5 rounded bg-white/80 text-[9px] font-bold shadow-2xs';
+            const dayBadgeCls = compact
+                ? 'inline-block w-full py-0.5 rounded border text-[9px] sm:text-[10px] font-bold leading-tight'
+                : 'inline-block px-2 py-1 rounded-lg border text-[11px] sm:text-xs font-bold';
+
+            return WEEKDAYS_CONFIG.map(day => {
+                const daySlots = state.timetableData[day.key] || {};
+                const cells = PERIOD_TIMES.map(p => {
+                    const s = daySlots[p.num];
+                    if (s?.code && s.type !== 'free') {
+                        return `<td class="${tdPad} border border-purple-100 select-none ${getSlotCellStyle(s)}">
+                            <div class="font-bold ${codeSize} leading-tight">${esc(formatSubjectCodeDisplay(s.code))}</div>
+                            ${s.className ? `<div class="${classSize} font-medium leading-tight opacity-90">${esc(s.className)}</div>` : ''}
+                            ${s.room ? `<div class="${roomCls}">${esc(s.room)}</div>` : ''}
+                        </td>`;
+                    }
+                    return `<td class="${tdPad} border border-purple-100 bg-slate-50/50 select-none"></td>`;
+                }).join('');
+                return `<tr><td class="${tdPad} border border-purple-100 font-bold bg-purple-50/40"><span class="${dayBadgeCls} ${day.badgeColor}">${day.label}</span></td>${cells}</tr>`;
+            }).join('');
+        }
+
+        function renderHomeMiniTimetable() {
+            const totalTeach = countTotalTeachPeriods();
+            $('homeTimetableHeader').textContent = `ตารางการสอน ภาคเรียนที่ 2 ปีการศึกษา 2569 (${totalTeach} คาบ)`;
+
+            $('homeMiniTimetableContainer').innerHTML = `
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
+                        ${getSubjectLegendHTML(true)}
+                    </div>
+                    <div class="w-full overflow-x-auto rounded-xl border border-purple-200 shadow-inner">
+                        <table class="w-full table-fixed border-collapse text-center">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-nsPurple-900 via-nsPurple-800 to-nsPurple-700 text-white">
+                                    <th class="px-0.5 py-1 border border-purple-700/60 w-11 sm:w-12 text-[9px] sm:text-[10px] font-bold">วัน/คาบ</th>
+                                    ${PERIOD_TIMES.map(p => `<th class="px-0.5 py-1 border border-purple-700/60"><div class="text-[9px] sm:text-[10px] font-bold leading-tight ${p.num === 0 ? 'text-nsGold-400' : ''}">คาบ ${p.num}</div><div class="text-[7px] sm:text-[8px] font-normal text-purple-200 leading-tight tracking-tighter">${p.time}</div></th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-100 bg-white">${renderTimetableRowsHTML(true)}</tbody>
+                        </table>
+                    </div>
+                </div>`;
+        }
+
+        function toggleSidebarGroup(groupId) {
+            const listEl = $(`sidebar-group-items-${groupId}`);
+            const chevronEl = $(`sidebar-group-chevron-${groupId}`);
+            if (!listEl) return;
+            const isHidden = listEl.classList.toggle('hidden');
+            if (chevronEl) {
+                chevronEl.style.transform = isHidden ? 'rotate(-90deg)' : 'rotate(0deg)';
+            }
+        }
+
+        function renderSidebarMenu() {
+            $('twelveTopicsSidebarList').innerHTML = SIDEBAR_GROUPS.map(group => {
+                const groupTotal = group.items.reduce((acc, item) => acc + ((item.id === 'lesson_plan' && typeof lpState !== 'undefined' && lpState.loaded) ? lpState.rows.length : state.kmsRecords.filter(r => r.category === item.id).length), 0);
+                const hasActiveChild = group.items.some(item => item.id === state.currentTopicId);
+                return `
+                    <div class="rounded-xl border ${hasActiveChild ? 'border-kmsPurple-400 bg-kmsPurple-100' : 'border-kmsPurple-300 bg-kmsPurple-100/75'} overflow-hidden shadow-2xs">
+                        <button type="button" onclick="toggleSidebarGroup('${group.id}')" class="flex w-full items-center justify-between gap-2 px-2.5 py-2 text-left transition ${hasActiveChild ? 'bg-kmsPurple-600 text-white' : 'bg-kmsPurple-500 hover:bg-kmsPurple-600 text-white'}">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <i data-lucide="${group.icon}" class="w-4 h-4 text-kmsGold-300 shrink-0"></i>
+                                <span class="text-[13px] sm:text-sm font-bold leading-tight">${group.title}</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <span class="rounded-full bg-white/95 border border-kmsPurple-300 px-1.5 py-0.5 text-[11px] font-bold text-kmsPurple-900">${groupTotal}</span>
+                                <i id="sidebar-group-chevron-${group.id}" data-lucide="chevron-down" class="w-4 h-4 text-kmsGold-300 transition-transform duration-200"></i>
+                            </div>
+                        </button>
+                        <div id="sidebar-group-items-${group.id}" class="p-1.5 space-y-1 bg-kmsPurple-100/85 border-t border-kmsPurple-300">
+                            ${group.items.map(t => {
+                                const count = (t.id === 'lesson_plan' && typeof lpState !== 'undefined' && lpState.loaded) ? lpState.rows.length : state.kmsRecords.filter(r => r.category === t.id).length;
+                                const active = state.currentTopicId === t.id;
+                                return `
+                                    <button onclick="navigateSection('${t.id}')" class="flex w-full items-center gap-2 rounded-lg border px-2 py-1.5 text-left transition-all ${active ? 'border-kmsPurple-400 bg-kmsPurple-600 text-white shadow-sm font-bold' : 'border-kmsPurple-300 bg-kmsPurple-200/85 text-kmsPurple-950 hover:border-kmsPurple-400 hover:bg-kmsPurple-300/75'}">
+                                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-sm ${active ? 'bg-white/20' : 'bg-white/85 border border-kmsPurple-300/60'}">${t.icon}</span>
+                                        <span class="min-w-0 flex-1 text-xs sm:text-[13px] leading-tight ${active ? 'font-bold' : 'font-semibold'}">${t.title}</span>
+                                        <span class="shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-bold ${active ? 'bg-kmsGold-400 text-kmsPurple-950' : 'bg-kmsPurple-500 text-white'}">${count}</span>
+                                    </button>`;
+                            }).join('')}
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderHomeViews() {
+            renderHomeMiniTimetable();
+
+            const newsItems = state.kmsRecords.filter(r => r.category === 'news');
+            $('newsListContainer').innerHTML = newsItems.length ? newsItems.map(n => `
+                <div class="p-3 rounded-xl bg-purple-50/50 border border-purple-100 hover:border-kmsPurple-400 transition">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-bold text-kmsPurple-700 bg-purple-100 px-2 py-0.5 rounded-full">${esc(n.date || 'ประชาสัมพันธ์')}</span>
+                        <h4 class="text-xs sm:text-sm font-bold text-slate-800 mt-1.5 leading-snug">${esc(n.title)}</h4>
+                        ${n.desc ? `<p class="text-[11px] text-slate-600 mt-1 line-clamp-2 font-body">${esc(n.desc)}</p>` : ''}
+                    </div>
+                </div>`).join('') : `<p class="text-xs text-slate-400 text-center py-6">ยังไม่มีข้อมูลภาระงาน / ข่าวประชาสัมพันธ์</p>`;
+
+            renderActivityAlbumsGrid();
+        }
+
+        /* ============================================================================
+           5. TIMETABLE, CALENDAR & AGENDA MODULE
+           ============================================================================ */
+        function renderFullTimetableHTML() {
+            const totalTeach = countTotalTeachPeriods();
+            return `
+            <div class="space-y-5">
+                <div class="bg-white p-4 rounded-2xl border border-purple-100 shadow-sm no-print">
+                    <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+                        <div class="flex flex-wrap bg-purple-50/80 p-1 rounded-xl self-start border border-purple-100 gap-1">
+                            <button onclick="switchView('timetable')" id="tabTimetable" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-nsPurple-700 text-white shadow-sm transition"><i data-lucide="table-2" class="w-4 h-4"></i> ตารางสอน 2/2569</button>
+                            <button onclick="switchView('calendar')" id="tabCalendar" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-nsPurple-800 transition"><i data-lucide="calendar" class="w-4 h-4"></i> ปฏิทินการสอน</button>
+                            <button onclick="switchView('agenda')" id="tabAgenda" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-nsPurple-800 transition"><i data-lucide="list-todo" class="w-4 h-4"></i> รายการภาระงาน</button>
+                        </div>
+                        <div class="relative flex-1 md:max-w-md">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="searchInput" oninput="renderTimetableAll()" placeholder="ค้นหาชื่องาน, วิชา, บันทึกหลังสอน..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 1: WEEKLY TIMETABLE -->
+                <div id="viewTimetable" class="bg-white rounded-2xl border border-purple-100 shadow-sm p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-purple-100">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-lg sm:text-xl font-bold text-nsPurple-900">ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</h2>
+                                <span id="fullTimetableCountBadge" class="px-2.5 py-0.5 text-xs font-bold bg-nsGold-100 text-amber-900 border border-amber-300 rounded-full">จำนวนคาบสอน: ${totalTeach} คาบ</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">ครูผู้สอน: <strong class="text-slate-800">นางสาวพัชรา ทาเอื้อ</strong> | กลุ่มสาระฯ: <strong class="text-nsPurple-800">สังคมศึกษา ศาสนา และวัฒนธรรม</strong></p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button onclick="syncFromGoogleCloud()" class="px-3 py-2 text-xs font-bold text-kmsPurple-950 bg-kmsGold-400 hover:bg-kmsGold-500 rounded-xl shadow-sm transition flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> ซิงค์ข้อมูล</button>
+                            <button onclick="window.print()" class="px-3.5 py-2 text-xs font-semibold text-white bg-nsPurple-700 hover:bg-nsPurple-800 rounded-xl shadow-sm transition flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5 text-nsGold-400"></i> พิมพ์ตารางสอน</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        ${getSubjectLegendHTML(false)}
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-purple-200 shadow-inner">
+                        <table class="w-full min-w-[720px] lg:min-w-0 table-fixed border-collapse text-center text-[10px] sm:text-xs">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-nsPurple-900 via-nsPurple-800 to-nsPurple-700 text-white">
+                                    <th class="px-1 py-1.5 border border-purple-700/60 w-16 sm:w-20 font-bold">วัน / คาบ</th>
+                                    ${PERIOD_TIMES.map(p => `<th class="px-0.5 py-1 border border-purple-700/60"><div class="text-xs sm:text-sm font-bold ${p.num === 0 ? 'text-nsGold-400' : ''}">คาบ ${p.num}</div><div class="text-[9px] sm:text-[10px] font-normal text-purple-200">${p.time}</div></th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody id="timetableMatrixBody" class="divide-y divide-purple-100 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: MONTHLY CALENDAR -->
+                <div id="viewCalendar" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-purple-100 shadow-sm overflow-hidden flex flex-col">
+                        <div class="p-4 sm:p-5 border-b border-purple-100 flex items-center justify-between bg-purple-50/40">
+                            <div class="flex items-center gap-3">
+                                <h2 id="currentMonthYear" class="text-lg sm:text-xl font-bold text-nsPurple-900"></h2>
+                                <button onclick="goToToday()" class="px-2.5 py-1 text-xs font-semibold bg-purple-100 text-nsPurple-800 hover:bg-purple-200 rounded-lg transition">วันนี้</button>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-purple-100 text-nsPurple-800"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                                <button onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-purple-100 text-nsPurple-800"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-7 border-b border-slate-100 bg-slate-50/60 text-center py-2.5 text-xs font-bold text-slate-600">
+                            <div class="text-rose-500">อา.</div><div>จ.</div><div>อ.</div><div>พ.</div><div>พฤ.</div><div>ศ.</div><div class="text-nsPurple-700">ส.</div>
+                        </div>
+                        <div id="calendarGrid" class="grid grid-cols-7 flex-1 auto-rows-fr bg-slate-100 gap-px"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-purple-100 shadow-sm p-5 flex flex-col h-fit sticky top-20">
+                        <div class="pb-4 border-b border-slate-100">
+                            <span class="text-xs font-semibold text-nsPurple-800 bg-purple-100 px-2.5 py-1 rounded-lg">รายละเอียดประจำวัน</span>
+                            <h3 id="selectedDateTitle" class="text-base sm:text-lg font-bold text-slate-800 mt-1.5"></h3>
+                        </div>
+                        <div id="selectedDayTimetableSection" class="pt-4 pb-3 border-b border-slate-100"></div>
+                        <div class="pt-3">
+                            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-2.5"><i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-nsPurple-700"></i> บันทึกภาระงาน 13 ด้านวันนี้</span>
+                            <div id="selectedDayTasks" class="space-y-3 max-h-[380px] overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: AGENDA LIST -->
+                <div id="viewAgenda" class="hidden bg-white rounded-2xl border border-purple-100 shadow-sm p-5 space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <h2 class="text-base sm:text-lg font-bold text-nsPurple-900 flex items-center gap-2"><i data-lucide="list-checks" class="w-5 h-5 text-nsPurple-700"></i>รายการภาระงานทั้งหมด (<span id="agendaCount">0</span> รายการ)</h2>
+                    </div>
+                    <div id="agendaListContainer" class="space-y-3"></div>
+                </div>
+            </div>`;
+        }
+
+        function renderTimetableAll() {
+            if (!$('timetableMatrixBody')) return;
+            const badge = $('fullTimetableCountBadge');
+            if (badge) badge.textContent = `จำนวนคาบสอน: ${countTotalTeachPeriods()} คาบ`;
+            $('timetableMatrixBody').innerHTML = renderTimetableRowsHTML(false);
+            renderCalendar();
+            renderSelectedDayTimetable();
+            renderSelectedDayTasks();
+            renderAgendaList();
+            lucide.createIcons();
+        }
+
+        function getSlotsForDate(dateStr) {
+            const dayKey = JS_DAY_TO_KEY[parseDateISO(dateStr).getDay()];
+            if (!dayKey || !state.timetableData[dayKey]) return [];
+            return PERIOD_TIMES
+                .filter(p => state.timetableData[dayKey][p.num]?.code && state.timetableData[dayKey][p.num].type !== 'free')
+                .map(p => ({ period: p.num, time: p.time, ...state.timetableData[dayKey][p.num] }));
+        }
+
+        function getFilteredTtTasks() {
+            const q = ($('searchInput')?.value || '').toLowerCase().trim();
+            return q ? state.ttTasks.filter(t => [t.title, t.subject, t.notes].some(v => v?.toLowerCase().includes(q))) : state.ttTasks;
+        }
+
+        function renderCalendar() {
+            if (!$('currentMonthYear')) return;
+            $('currentMonthYear').textContent = `${THAI_MONTHS[state.currentMonth]} ${state.currentYear + 543}`;
+            const firstDay = new Date(state.currentYear, state.currentMonth, 1).getDay();
+            const daysInMonth = new Date(state.currentYear, state.currentMonth + 1, 0).getDate();
+            const prevDays = new Date(state.currentYear, state.currentMonth, 0).getDate();
+            const filtered = getFilteredTtTasks();
+            const todayStr = formatDateISO(TODAY);
+            let html = '';
+
+            for (let i = firstDay - 1; i >= 0; i--) {
+                html += `<div class="bg-slate-50/70 p-2 min-h-[95px] text-slate-300 select-none text-xs">${prevDays - i}</div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${state.currentYear}-${String(state.currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayTasks = filtered.filter(t => t.date === dateStr);
+                const daySlots = getSlotsForDate(dateStr);
+                const isToday = dateStr === todayStr;
+                const isSel = dateStr === state.selectedDateStr;
+
+                const teachSlots = daySlots.filter(s => s.type === 'teach');
+                const slotBadge = daySlots.length
+                    ? `<div class="mt-1 px-1.5 py-0.5 rounded-md bg-nsPurple-900/5 border border-nsPurple-200/80 text-[10px] font-semibold text-nsPurple-900 truncate">🗓️ ${teachSlots.length ? `${teachSlots.length} คาบ (${[...new Set(teachSlots.map(s => formatSubjectCodeDisplay(s.code)))].join(',')})` : daySlots[0].code}</div>`
+                    : '';
+
+                const maxVis = daySlots.length ? 1 : 2;
+                const tasksHtml = dayTasks.slice(0, maxVis).map(t => {
+                    const cat = TT_CATEGORIES.find(c => c.id === t.category) || TT_CATEGORIES[0];
+                    return `<div class="px-1.5 py-0.5 rounded-md text-[10px] font-medium truncate border ${cat.bg} ${cat.text} ${cat.border} ${t.status === 'completed' ? 'opacity-60 line-through' : ''}">${esc(t.title)}</div>`;
+                }).join('') + (dayTasks.length > maxVis ? `<div class="text-[10px] font-bold text-nsPurple-700 pl-1">+ อีก ${dayTasks.length - maxVis} รายการ</div>` : '');
+
+                html += `
+                    <div onclick="selectDate('${dateStr}')" class="bg-white hover:bg-purple-50/40 transition cursor-pointer p-1.5 sm:p-2 min-h-[95px] flex flex-col justify-between ${isSel ? 'ring-2 ring-inset ring-nsPurple-600 bg-purple-50/30' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold ${isToday ? 'bg-nsPurple-700 text-white ring-2 ring-nsGold-400' : isSel ? 'text-nsPurple-800 bg-purple-100' : 'text-slate-700'}">${day}</span>
+                            </div>
+                            ${slotBadge}
+                        </div>
+                        <div class="mt-1 space-y-1 overflow-hidden">${tasksHtml}</div>
+                    </div>`;
+            }
+
+            const totalCells = firstDay + daysInMonth <= 35 ? 35 : 42;
+            for (let i = 1; i <= totalCells - (firstDay + daysInMonth); i++) {
+                html += `<div class="bg-slate-50/70 p-2 min-h-[95px] text-slate-300 select-none text-xs">${i}</div>`;
+            }
+            $('calendarGrid').innerHTML = html;
+        }
+
+        function changeMonth(delta) {
+            state.currentMonth += delta;
+            if (state.currentMonth > 11) { state.currentMonth = 0; state.currentYear++; }
+            else if (state.currentMonth < 0) { state.currentMonth = 11; state.currentYear--; }
+            renderCalendar();
+            lucide.createIcons();
+        }
+
+        function goToToday() {
+            const now = new Date();
+            state.currentYear = now.getFullYear();
+            state.currentMonth = now.getMonth();
+            selectDate(formatDateISO(now));
+        }
+
+        function selectDate(dateStr) {
+            state.selectedDateStr = dateStr;
+            renderCalendar();
+            renderSelectedDayTimetable();
+            renderSelectedDayTasks();
+            lucide.createIcons();
+        }
+
+        function renderSelectedDayTimetable() {
+            if (!$('selectedDayTimetableSection')) return;
+            const slots = getSlotsForDate(state.selectedDateStr);
+            if (!slots.length) {
+                $('selectedDayTimetableSection').innerHTML = `<div class="flex items-center justify-between text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span>☕ ไม่มีคาบสอนในวันนี้</span><button onclick="switchView('timetable')" class="text-nsPurple-700 font-semibold hover:underline">ดูตารางสอน</button></div>`;
+                return;
+            }
+            $('selectedDayTimetableSection').innerHTML = `
+                <div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-nsPurple-900">🕒 ตารางสอนประจำวันนี้ (${slots.length} คาบ)</span><button onclick="switchView('timetable')" class="text-[11px] font-semibold text-nsPurple-700 hover:underline">ตารางเต็ม</button></div>
+                <div class="space-y-2 max-h-[200px] overflow-y-auto">${slots.map(s => `
+                    <div class="p-2 rounded-xl border ${s.type === 'teach' ? 'bg-purple-50/70 border-purple-200' : 'bg-emerald-50/70 border-emerald-200'}">
+                        <span class="px-1.5 py-0.5 rounded bg-nsPurple-800 text-white text-[10px] font-bold">คาบ ${s.period}</span> <span class="text-[11px] text-slate-500">${s.time}</span>
+                        <p class="text-xs font-bold text-slate-800 mt-1 truncate">${esc(formatSubjectCodeDisplay(s.code))} ${esc(s.className)} ${s.room ? `(ห้อง ${esc(s.room)})` : ''}</p>
+                    </div>`).join('')}</div>`;
+        }
+
+        function createTaskCardHTML(task, compact = false) {
+            const cat = TT_CATEGORIES.find(c => c.id === task.category) || TT_CATEGORIES[0];
+            const isDone = task.status === 'completed';
+            const badges = {
+                completed: '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ เสร็จสิ้น</span>',
+                in_progress: '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">⏳ กำลังดำเนินการ</span>',
+                pending: '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">📌 รอดำเนินการ</span>'
+            };
+            return `
+                <div class="p-3.5 rounded-2xl border ${isDone ? 'bg-slate-50/80 border-slate-200' : 'bg-white border-purple-100 hover:border-nsPurple-400'} shadow-sm transition">
+                    <div class="flex items-start gap-2.5 flex-1 min-w-0">
+                        <span class="mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'}">${isDone ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${cat.bg} ${cat.text} ${cat.border}">${cat.short}</span>
+                                ${!compact ? `<span class="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">${formatThaiDate(task.date)}</span>` : ''}
+                                ${badges[task.status] || ''}
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-800 ${isDone ? 'line-through text-slate-400' : ''}">${esc(task.title)}</h4>
+                            ${(task.time || task.subject) ? `<div class="flex flex-wrap gap-3 mt-1 text-xs text-slate-500">${task.time ? `<span>🕒 ${esc(task.time)}</span>` : ''}${task.subject ? `<span>📘 ${esc(task.subject)}</span>` : ''}</div>` : ''}
+                            ${task.notes ? `<p class="text-xs text-slate-600 mt-2 bg-purple-50/40 p-2 rounded-xl border border-purple-100/70 font-body">${esc(task.notes)}</p>` : ''}
+                            ${task.link ? `<a href="${esc(task.link)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-nsPurple-700 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200"><i data-lucide="external-link" class="w-3 h-3"></i> เปิดดูร่องรอยหลักฐาน</a>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderSelectedDayTasks() {
+            if (!$('selectedDateTitle')) return;
+            $('selectedDateTitle').textContent = formatThaiDate(state.selectedDateStr);
+            const list = getFilteredTtTasks().filter(t => t.date === state.selectedDateStr);
+            $('selectedDayTasks').innerHTML = list.length ? list.map(t => createTaskCardHTML(t, true)).join('')
+                : `<div class="text-center py-8 text-slate-400 text-xs">ไม่มีบันทึกภาระงานในวันนี้</div>`;
+        }
+
+        function renderAgendaList() {
+            if (!$('agendaListContainer')) return;
+            const list = [...getFilteredTtTasks()].sort((a, b) => a.date.localeCompare(b.date));
+            $('agendaCount').textContent = list.length;
+            $('agendaListContainer').innerHTML = list.length ? list.map(t => createTaskCardHTML(t, false)).join('')
+                : `<p class="text-center py-8 text-sm text-slate-500">ยังไม่มีรายการภาระงานในระบบ</p>`;
+        }
+
+        function switchView(viewName) {
+            state.activeTtView = viewName;
+            ['timetable', 'calendar', 'agenda'].forEach(v => {
+                const cap = v.charAt(0).toUpperCase() + v.slice(1);
+                $(`view${cap}`)?.classList.toggle('hidden', v !== viewName);
+                const tab = $(`tab${cap}`);
+                if (tab) {
+                    tab.className = v === viewName
+                        ? 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-nsPurple-700 text-white shadow-sm transition'
+                        : 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-nsPurple-800 transition';
+                }
+            });
+            lucide.createIcons();
+        }
+
+        /* ============================================================================
+           6. TOPIC PAGES, PA SUMMARY & NAVIGATION
+           ============================================================================ */
+
+        /* ============================================================================
+           6.1 LESSON PLANS MODULE (จาก index.html - ชีต LessonPlans)
+           ============================================================================ */
+        const LP_DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwQj1NcwryiD_M2rMKkCqLUxdQvFcd29M8PSFXmkLMY0HE3UHOh4KyO9Lxug1OF5HAExA/exec';
+        const LP_DOC_TYPES = ['คำอธิบายรายวิชา', 'โครงสร้างรายวิชา', 'กำหนดการสอน', 'แผนการจัดการเรียนรู้'];
+        const lpState = {
+            apiUrl: localStorage.getItem('td_api_url') || LP_DEFAULT_API_URL,
+            connMode: localStorage.getItem('td_conn_mode') || 'direct',
+            adminKey: sessionStorage.getItem('km_key') || '',
+            isAdmin: false,
+            rows: [],
+            loaded: false,
+            loading: false,
+            q: '',
+            fYear: '',
+            fSubject: '',
+            fType: '',
+            modalMode: null,
+            editId: null
+        };
+
+        async function lpApiCall(body = null) {
+            const endpoint = lpState.connMode === 'proxy' ? 'api_proxy.php' : lpState.apiUrl;
+            if (body) {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(body)
+                });
+                return res.json();
+            } else {
+                const res = await fetch(`${endpoint}?sheet=${encodeURIComponent('LessonPlans')}`);
+                return res.json();
+            }
+        }
+
+        async function loadLessonPlansData(force = false) {
+            if (lpState.loading) return;
+            if (lpState.loaded && !force) return;
+            lpState.loading = true;
+            if (state.currentTopicId === 'lesson_plan') renderLessonPlansSection();
+            try {
+                if (lpState.connMode === 'demo') {
+                    lpState.rows = [{
+                        id: 'lp1',
+                        'ปีการศึกษา': '2569',
+                        'รายวิชา': 'ว21102 วิทยาศาสตร์',
+                        'ระดับชั้น': 'ม.1',
+                        'ประเภทเอกสาร': 'แผนการจัดการเรียนรู้',
+                        'ชื่อเอกสาร': 'หน่วยที่ 1 (ตัวอย่าง)',
+                        'ลิงก์': ''
+                    }];
+                } else {
+                    const j = await lpApiCall();
+                    if (j && j.error) throw new Error(j.error);
+                    lpState.rows = (j && Array.isArray(j.rows)) ? j.rows : [];
+                }
+                lpState.loaded = true;
+            } catch (e) {
+                console.error('LessonPlans Load Error:', e);
+                showToast('ไม่สามารถโหลดข้อมูลแผนการจัดการเรียนรู้ได้: ' + e.message);
+            } finally {
+                lpState.loading = false;
+                if (state.currentTopicId === 'lesson_plan') renderLessonPlansSection();
+            }
+        }
+
+        function getFilteredLessonPlans() {
+            const q = lpState.q.toLowerCase().trim();
+            return lpState.rows.filter(r => {
+                if (q) {
+                    const match = ['ปีการศึกษา', 'รายวิชา', 'ระดับชั้น', 'ประเภทเอกสาร', 'ชื่อเอกสาร'].some(k =>
+                        String(r[k] ?? '').toLowerCase().includes(q)
+                    );
+                    if (!match) return false;
+                }
+                if (lpState.fYear && String(r['ปีการศึกษา'] ?? '') !== lpState.fYear) return false;
+                if (lpState.fSubject && String(r['รายวิชา'] ?? '') !== lpState.fSubject) return false;
+                if (lpState.fType && String(r['ประเภทเอกสาร'] ?? '') !== lpState.fType) return false;
+                return true;
+            });
+        }
+
+        function updateLpFilter(key, val) {
+            lpState[key] = val;
+            renderLessonPlansTableOnly();
+        }
+
+        function toggleLpAdminMode() {
+            lpState.isAdmin = !lpState.isAdmin;
+            renderLessonPlansSection();
+        }
+
+        function renderLessonPlansTableOnly() {
+            const container = $('lpTableContainer');
+            if (!container) return;
+            const rows = getFilteredLessonPlans();
+            const countBadge = $('lpCountBadge');
+            if (countBadge) countBadge.textContent = `${rows.length} รายการ`;
+
+            if (lpState.loading) {
+                container.innerHTML = `<div class="text-center py-10 text-sm text-slate-500">กำลังโหลดข้อมูลเอกสารรายวิชาและแผนการสอน...</div>`;
+                return;
+            }
+            if (!rows.length) {
+                container.innerHTML = `<div class="text-center py-10 text-sm text-slate-500 bg-purple-50/30 rounded-2xl border border-dashed border-purple-200">ยังไม่มีข้อมูลในรายการนี้</div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="overflow-x-auto rounded-2xl border border-purple-200 shadow-2xs">
+                    <table class="w-full border-collapse text-xs sm:text-sm text-left">
+                        <thead>
+                            <tr class="section-header-gradient text-white">
+                                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">ปีการศึกษา</th>
+                                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">รายวิชา</th>
+                                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">ระดับชั้น</th>
+                                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">ประเภทเอกสาร</th>
+                                <th class="px-3 py-2.5 font-semibold">ชื่อเอกสาร</th>
+                                <th class="px-3 py-2.5 font-semibold whitespace-nowrap text-center">ลิงก์</th>
+                                ${lpState.isAdmin ? '<th class="px-3 py-2.5 font-semibold whitespace-nowrap text-center no-print">จัดการ</th>' : ''}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-purple-100 bg-white">
+                            ${rows.map(r => {
+                                const idEsc = esc(String(r.id ?? '').replace(/'/g, "\\'"));
+                                return `
+                                <tr class="hover:bg-purple-50/50 transition">
+                                    <td class="px-3 py-2.5 align-top whitespace-nowrap font-medium text-slate-700">${esc(r['ปีการศึกษา'] ?? '')}</td>
+                                    <td class="px-3 py-2.5 align-top font-semibold text-kmsPurple-900">${esc(r['รายวิชา'] ?? '')}</td>
+                                    <td class="px-3 py-2.5 align-top whitespace-nowrap text-slate-700">${esc(r['ระดับชั้น'] ?? '')}</td>
+                                    <td class="px-3 py-2.5 align-top whitespace-nowrap">
+                                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-purple-100 text-kmsPurple-900 border border-purple-200">${esc(r['ประเภทเอกสาร'] ?? '')}</span>
+                                    </td>
+                                    <td class="px-3 py-2.5 align-top text-slate-800 font-medium">${esc(r['ชื่อเอกสาร'] ?? '')}</td>
+                                    <td class="px-3 py-2.5 align-top whitespace-nowrap text-center">
+                                        ${r['ลิงก์'] ? `<a href="${esc(r['ลิงก์'])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white text-xs font-semibold transition">เปิดไฟล์ ↗</a>` : '<span class="text-slate-300">-</span>'}
+                                    </td>
+                                    ${lpState.isAdmin ? `
+                                    <td class="px-3 py-2.5 align-top whitespace-nowrap text-center no-print">
+                                        <div class="inline-flex items-center gap-1">
+                                            <button onclick="openLpModal('edit', '${idEsc}')" class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition">✏ แก้ไข</button>
+                                            <button onclick="deleteLpRow('${idEsc}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">🗑 ลบ</button>
+                                        </div>
+                                    </td>` : ''}
+                                </tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+            lucide.createIcons();
+        }
+
+        function renderLessonPlansSection() {
+            const idx = TWELVE_TOPICS.findIndex(t => t.id === 'lesson_plan');
+            const topic = TWELVE_TOPICS[idx];
+            const prev = TWELVE_TOPICS[idx - 1];
+            const next = TWELVE_TOPICS[idx + 1];
+
+            if (!lpState.loaded && !lpState.loading) {
+                loadLessonPlansData(false);
+            }
+
+            const years = [...new Set(lpState.rows.map(r => r['ปีการศึกษา']).filter(v => v !== '' && v != null))].map(String).sort().reverse();
+            const subjects = [...new Set(lpState.rows.map(r => r['รายวิชา']).filter(v => v !== '' && v != null))].map(String).sort().reverse();
+            const types = [...new Set([...LP_DOC_TYPES, ...lpState.rows.map(r => r['ประเภทเอกสาร']).filter(v => v !== '' && v != null)])].map(String);
+
+            $('detailContentBody').innerHTML = `
+                <div class="mb-5 p-3.5 rounded-2xl bg-purple-50/80 border border-purple-200 space-y-3 no-print">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex flex-wrap items-center gap-1.5 text-slate-600">
+                            <button onclick="navigateSection('home')" class="hover:text-kmsPurple-800 font-semibold">หน้าแรก</button><span>/</span>
+                            <span class="font-semibold text-kmsPurple-700">${topic.groupTitle}</span><span>/</span>
+                            <span class="font-bold text-kmsPurple-900">${topic.title}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span id="lpCountBadge" class="px-2.5 py-0.5 rounded-full bg-white border border-purple-200 text-kmsPurple-900 font-bold">${getFilteredLessonPlans().length} รายการ</span>
+                            <button onclick="loadLessonPlansData(true)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 text-kmsPurple-900 border border-purple-200 font-semibold transition">🔄 รีเฟรช</button>
+                            <button onclick="toggleLpAdminMode()" class="px-2.5 py-1 rounded-lg ${lpState.isAdmin ? 'bg-rose-600 text-white' : 'bg-slate-600 text-white'} font-semibold transition">${lpState.isAdmin ? 'โหมดผู้ดูแล (สลับเป็นผู้เยี่ยมชม)' : 'เข้าสู่โหมดผู้ดูแล'}</button>
+                            <button onclick="openLpSettingsModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition">⚙ ตั้งค่า API</button>
+                            <button onclick="copySubpageDirectLink('lesson_plan')" class="px-2.5 py-1 rounded-lg bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white font-semibold flex items-center gap-1 transition"><i data-lucide="link" class="w-3 h-3"></i> คัดลอกลิงก์หน้าย่อย</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                        ${TWELVE_TOPICS.map(t => `<button onclick="navigateSection('${t.id}')" title="${t.groupTitle} - ${t.title}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 border transition ${t.id === 'lesson_plan' ? 'bg-kmsPurple-800 text-white border-kmsPurple-800' : 'bg-white text-slate-600 border-purple-100 hover:border-kmsPurple-400'}">${t.icon} ${t.short}</button>`).join('')}
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-purple-200 p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-purple-100">
+                        <h3 class="text-base sm:text-lg font-bold text-kmsPurple-900 border-l-4 border-kmsPurple-700 pl-3">เอกสารรายวิชาและแผนการสอน</h3>
+                        ${lpState.isAdmin ? `<button onclick="openLpModal('add')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition no-print">＋ เพิ่มข้อมูลใหม่</button>` : ''}
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 no-print">
+                        <input type="text" value="${esc(lpState.q)}" oninput="updateLpFilter('q', this.value)" placeholder="🔍 ค้นหาข้อมูล..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-kmsPurple-500">
+                        <select onchange="updateLpFilter('fYear', this.value)" class="px-3 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm bg-white">
+                            <option value="">ปีการศึกษา: ทั้งหมด</option>
+                            ${years.map(v => `<option value="${esc(v)}" ${lpState.fYear === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+                        </select>
+                        <select onchange="updateLpFilter('fSubject', this.value)" class="px-3 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm bg-white">
+                            <option value="">รายวิชา: ทั้งหมด</option>
+                            ${subjects.map(v => `<option value="${esc(v)}" ${lpState.fSubject === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+                        </select>
+                        <select onchange="updateLpFilter('fType', this.value)" class="px-3 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm bg-white">
+                            <option value="">ประเภทเอกสาร: ทั้งหมด</option>
+                            ${types.map(v => `<option value="${esc(v)}" ${lpState.fType === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <div id="lpTableContainer"></div>
+                </div>
+
+                <!-- CRUD MODAL สำหรับแผนการจัดการเรียนรู้ -->
+                <div id="lpCrudModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4 no-print">
+                    <div class="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
+                        <div class="section-header-gradient px-5 py-3.5 text-white flex items-center justify-between">
+                            <h3 id="lpModalTitle" class="font-bold text-base">เพิ่มข้อมูล (LessonPlans)</h3>
+                            <button type="button" onclick="closeLpModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold">✕</button>
+                        </div>
+                        <form id="lpCrudForm" onsubmit="return submitLpForm()">
+                            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <label class="flex flex-col gap-1 font-semibold text-slate-700">ปีการศึกษา
+                                    <input type="text" name="ปีการศึกษา" required class="px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="flex flex-col gap-1 font-semibold text-slate-700">รายวิชา
+                                    <input type="text" name="รายวิชา" required class="px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="flex flex-col gap-1 font-semibold text-slate-700">ระดับชั้น
+                                    <input type="text" name="ระดับชั้น" class="px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="flex flex-col gap-1 font-semibold text-slate-700">ประเภทเอกสาร
+                                    <select name="ประเภทเอกสาร" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                        <option value="">-- เลือก --</option>
+                                        ${LP_DOC_TYPES.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}
+                                    </select>
+                                </label>
+                                <label class="sm:col-span-2 flex flex-col gap-1 font-semibold text-slate-700">ชื่อเอกสาร
+                                    <input type="text" name="ชื่อเอกสาร" required class="px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="sm:col-span-2 flex flex-col gap-1 font-semibold text-slate-700">ลิงก์
+                                    <input type="text" name="ลิงก์" placeholder="วางลิงก์ Google Drive หรือ URL" class="px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                            </div>
+                            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+                                <button type="button" onclick="closeLpModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">ยกเลิก</button>
+                                <button type="submit" id="lpBtnSave" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">💾 บันทึกข้อมูล</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SETTINGS MODAL สำหรับตั้งค่า API แผนการจัดการเรียนรู้ -->
+                <div id="lpSettingsModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4 no-print">
+                    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+                        <div class="section-header-gradient px-5 py-3.5 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-base">⚙ ตั้งค่าการเชื่อมต่อ Google Sheets</h3>
+                            <button type="button" onclick="closeLpSettingsModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold">✕</button>
+                        </div>
+                        <div class="p-5 space-y-3 text-xs sm:text-sm">
+                            <label class="flex flex-col gap-1 font-semibold text-slate-700">โหมดการเชื่อมต่อ
+                                <select id="lpCfgConnMode" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="direct" ${lpState.connMode === 'direct' ? 'selected' : ''}>เชื่อมต่อ Google Apps Script โดยตรง (Direct URL)</option>
+                                    <option value="proxy" ${lpState.connMode === 'proxy' ? 'selected' : ''}>เชื่อมต่อผ่าน PHP Proxy (api_proxy.php)</option>
+                                    <option value="demo" ${lpState.connMode === 'demo' ? 'selected' : ''}>โหมดทดสอบข้อมูลตัวอย่าง (Demo / Offline)</option>
+                                </select>
+                            </label>
+                            <label class="flex flex-col gap-1 font-semibold text-slate-700">Google Apps Script Web App URL
+                                <input id="lpCfgApiUrl" value="${esc(lpState.apiUrl)}" class="px-3 py-2 rounded-xl border border-slate-300">
+                            </label>
+                            <label class="flex flex-col gap-1 font-semibold text-slate-700">รหัสผ่านผู้ดูแลระบบ (ADMIN_KEY)
+                                <input type="password" id="lpCfgAdminKey" value="${esc(lpState.adminKey)}" placeholder="ค่าเริ่มต้นคือ 1234" class="px-3 py-2 rounded-xl border border-slate-300">
+                            </label>
+                        </div>
+                        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+                            <button type="button" onclick="closeLpSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">ปิด</button>
+                            <button type="button" onclick="saveLpSettings()" class="px-4 py-2 rounded-xl bg-kmsPurple-700 text-white text-xs font-bold">บันทึกการตั้งค่า</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-purple-100 flex flex-wrap items-center justify-between gap-3 no-print">
+                    ${prev ? `<button onclick="navigateSection('${prev.id}')" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-kmsPurple-900 text-xs font-bold flex items-center gap-1.5"><i data-lucide="chevron-left" class="w-4 h-4"></i><span>ก่อนหน้า: ${prev.short}</span></button>` : '<div></div>'}
+                    <button onclick="navigateSection('pa_summary')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>กลับหน้า Dashboard</span></button>
+                    ${next ? `<button onclick="navigateSection('${next.id}')" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-kmsPurple-900 text-xs font-bold flex items-center gap-1.5"><span>ถัดไป: ${next.short}</span><i data-lucide="chevron-right" class="w-4 h-4"></i></button>` : '<div></div>'}
+                </div>`;
+
+            renderLessonPlansTableOnly();
+        }
+
+        function openLpModal(mode, id = null) {
+            lpState.modalMode = mode;
+            lpState.editId = id;
+            const modal = $('lpCrudModal');
+            const form = $('lpCrudForm');
+            if (!modal || !form) return;
+            $('lpModalTitle').textContent = mode === 'add' ? '＋ เพิ่มข้อมูล (LessonPlans)' : '✏ แก้ไขข้อมูล (LessonPlans)';
+            const row = mode === 'edit' ? lpState.rows.find(r => String(r.id) === String(id)) : null;
+            ['ปีการศึกษา', 'รายวิชา', 'ระดับชั้น', 'ประเภทเอกสาร', 'ชื่อเอกสาร', 'ลิงก์'].forEach(k => {
+                if (form.elements[k]) form.elements[k].value = row ? (row[k] ?? '') : '';
+            });
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLpModal() {
+            const modal = $('lpCrudModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            lpState.modalMode = null;
+            lpState.editId = null;
+        }
+
+        function getLpAdminKey() {
+            if (!lpState.adminKey) {
+                lpState.adminKey = prompt('กรุณากรอกรหัสผ่านผู้ดูแลระบบ (ADMIN_KEY):') || '';
+                sessionStorage.setItem('km_key', lpState.adminKey);
+            }
+            return lpState.adminKey;
+        }
+
+        async function submitLpForm() {
+            const form = $('lpCrudForm');
+            const btnSave = $('lpBtnSave');
+            const rowObj = {};
+            ['ปีการศึกษา', 'รายวิชา', 'ระดับชั้น', 'ประเภทเอกสาร', 'ชื่อเอกสาร', 'ลิงก์'].forEach(k => {
+                if (form.elements[k]) rowObj[k] = form.elements[k].value;
+            });
+
+            btnSave.disabled = true;
+            btnSave.textContent = 'กำลังบันทึก...';
+            try {
+                if (lpState.connMode === 'demo') {
+                    if (lpState.modalMode === 'add') {
+                        rowObj.id = 'demo_' + Date.now();
+                        lpState.rows.push(rowObj);
+                    } else {
+                        const idx = lpState.rows.findIndex(r => String(r.id) === String(lpState.editId));
+                        if (idx !== -1) lpState.rows[idx] = { ...lpState.rows[idx], ...rowObj };
+                    }
+                    closeLpModal();
+                    renderLessonPlansSection();
+                    showToast('บันทึกข้อมูลเรียบร้อยแล้ว');
+                } else {
+                    const res = await lpApiCall({
+                        action: lpState.modalMode,
+                        sheet: 'LessonPlans',
+                        keyCol: 'id',
+                        id: lpState.editId,
+                        row: rowObj,
+                        key: getLpAdminKey()
+                    });
+                    if (res.error) {
+                        if (res.error === 'unauthorized') {
+                            lpState.adminKey = '';
+                            sessionStorage.removeItem('km_key');
+                            alert('รหัสผ่านผู้ดูแลไม่ถูกต้อง กรุณาลองใหม่');
+                        } else {
+                            alert('เกิดข้อผิดพลาด: ' + res.error);
+                        }
+                        return false;
+                    }
+                    closeLpModal();
+                    await loadLessonPlansData(true);
+                    showToast('บันทึกข้อมูลลง Google Sheets เรียบร้อยแล้ว');
+                }
+            } finally {
+                btnSave.disabled = false;
+                btnSave.textContent = '💾 บันทึกข้อมูล';
+            }
+            return false;
+        }
+
+        async function deleteLpRow(id) {
+            if (!confirm('ยืนยันการลบข้อมูลรายการนี้ใช่หรือไม่?')) return;
+            if (lpState.connMode === 'demo') {
+                lpState.rows = lpState.rows.filter(r => String(r.id) !== String(id));
+                renderLessonPlansSection();
+                showToast('ลบข้อมูลเรียบร้อยแล้ว');
+                return;
+            }
+            const res = await lpApiCall({
+                action: 'delete',
+                sheet: 'LessonPlans',
+                keyCol: 'id',
+                id: id,
+                key: getLpAdminKey()
+            });
+            if (res.error) {
+                if (res.error === 'unauthorized') {
+                    lpState.adminKey = '';
+                    sessionStorage.removeItem('km_key');
+                    alert('รหัสผ่านผู้ดูแลไม่ถูกต้อง กรุณาลองใหม่');
+                } else {
+                    alert('ลบข้อมูลไม่สำเร็จ: ' + res.error);
+                }
+                return;
+            }
+            await loadLessonPlansData(true);
+            showToast('ลบข้อมูลเรียบร้อยแล้ว');
+        }
+
+        function openLpSettingsModal() {
+            const m = $('lpSettingsModal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+
+        function closeLpSettingsModal() {
+            const m = $('lpSettingsModal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function saveLpSettings() {
+            lpState.connMode = $('lpCfgConnMode').value;
+            lpState.apiUrl = $('lpCfgApiUrl').value.trim() || LP_DEFAULT_API_URL;
+            lpState.adminKey = $('lpCfgAdminKey').value.trim();
+            localStorage.setItem('td_conn_mode', lpState.connMode);
+            localStorage.setItem('td_api_url', lpState.apiUrl);
+            sessionStorage.setItem('km_key', lpState.adminKey);
+            closeLpSettingsModal();
+            lpState.loaded = false;
+            loadLessonPlansData(true);
+        }
+
+        function renderTopicRecordsList(topicId) {
+            const idx = TWELVE_TOPICS.findIndex(t => t.id === topicId);
+            const topic = TWELVE_TOPICS[idx];
+            const prev = TWELVE_TOPICS[idx - 1];
+            const next = TWELVE_TOPICS[idx + 1];
+            const items = state.kmsRecords.filter(r => r.category === topicId);
+            const linkedCount = items.filter(r => r.link?.trim()).length;
+
+            const scheduleHints = {
+                lesson_plan: 'เชื่อมโยงตารางสอน: รายวิชา ส23105 (ม.3) และ ส22107 (ม.2)',
+                competency: 'เชื่อมโยงตารางกิจกรรม: กิจกรรมชุมนุม ทุกวันอังคาร คาบ 7 (14:05 - 15:00 น.)',
+                characteristics: 'เชื่อมโยงตารางกิจกรรม: ลูกเสือ-เนตรนารี ชั้น ม.2 ทุกวันพุธ คาบ 8 (15:00 - 15:55 น.)',
+                student_care: 'เชื่อมโยงตารางกิจกรรม: กิจกรรมโฮมรูม ทุกวันพฤหัสบดี คาบ 0 (07:40 - 08:35 น.) และ คาบ 8 (15:00 - 15:55 น.)',
+                plc: 'เชื่อมโยงตารางกิจกรรม: ประชุม PLC กลุ่มสาระฯ สังคมศึกษา ทุกวันศุกร์ คาบ 5 (12:15 - 13:10 น.)'
+            };
+
+            $('detailContentBody').innerHTML = `
+                <div class="mb-5 p-3.5 rounded-2xl bg-purple-50/80 border border-purple-200 space-y-3 no-print">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex flex-wrap items-center gap-1.5 text-slate-600">
+                            <button onclick="navigateSection('home')" class="hover:text-kmsPurple-800 font-semibold">หน้าแรก</button><span>/</span>
+                            <span class="font-semibold text-kmsPurple-700">${topic.groupTitle}</span><span>/</span>
+                            <span class="font-bold text-kmsPurple-900">${topic.title}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-white border border-purple-200 text-kmsPurple-900 font-bold">เอกสาร ${items.length} รายการ (แนบลิงก์ ${linkedCount})</span>
+                            <button onclick="copySubpageDirectLink('${topicId}')" class="px-2.5 py-1 rounded-lg bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white font-semibold flex items-center gap-1 transition"><i data-lucide="link" class="w-3 h-3"></i> คัดลอกลิงก์หน้าย่อย</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                        ${TWELVE_TOPICS.map(t => `<button onclick="navigateSection('${t.id}')" title="${t.groupTitle} - ${t.title}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 border transition ${t.id === topicId ? 'bg-kmsPurple-800 text-white border-kmsPurple-800' : 'bg-white text-slate-600 border-purple-100 hover:border-kmsPurple-400'}">${t.icon} ${t.short}</button>`).join('')}
+                    </div>
+                </div>
+                ${scheduleHints[topicId] ? `
+                    <div class="mb-4 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950">
+                        <span class="font-semibold flex items-center gap-1.5"><i data-lucide="calendar-check" class="w-4 h-4 text-amber-600"></i>${scheduleHints[topicId]}</span>
+                        <button onclick="navigateSection('timetable')" class="font-bold text-kmsPurple-800 hover:underline">ดูตารางสอน &rarr;</button>
+                    </div>` : ''}
+                ${items.length === 0 ? `
+                    <div class="text-center py-12 px-4 rounded-2xl border-2 border-dashed border-purple-200 bg-purple-50/30">
+                        <div class="text-4xl mb-2">${topic.icon}</div>
+                        <h4 class="text-base font-bold text-slate-800">ยังไม่มีรายการร่องรอยหลักฐานในหน้าย่อยนี้</h4>
+                    </div>` : `
+                    <div class="space-y-3">
+                        ${items.map(item => `
+                            <div class="p-4 rounded-2xl border border-purple-200 bg-white hover:border-kmsPurple-500 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="flex items-start gap-3 min-w-0">
+                                    <span class="mt-0.5 w-8 h-8 rounded-xl bg-purple-100 text-kmsPurple-800 flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></span>
+                                    <div class="min-w-0 space-y-1">
+                                        ${(item.subject || item.date) ? `<div class="flex flex-wrap items-center gap-1.5 text-[11px]">${item.subject ? `<span class="px-2 py-0.5 rounded-md font-semibold bg-purple-50 text-kmsPurple-800">${esc(item.subject)}</span>` : ''}${item.date ? `<span class="text-slate-400">(${esc(item.date)})</span>` : ''}</div>` : ''}
+                                        <h4 class="text-sm sm:text-base font-bold text-slate-800">${esc(item.title)}</h4>
+                                        ${item.desc ? `<p class="text-xs text-slate-600 font-body leading-relaxed">${esc(item.desc)}</p>` : ''}
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                                    ${item.link ? `<a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white text-xs font-semibold flex items-center gap-1 transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> เปิดหลักฐาน</a>` : ''}
+                                </div>
+                            </div>`).join('')}
+                    </div>`}
+                <div class="mt-6 pt-4 border-t border-purple-100 flex flex-wrap items-center justify-between gap-3 no-print">
+                    ${prev ? `<button onclick="navigateSection('${prev.id}')" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-kmsPurple-900 text-xs font-bold flex items-center gap-1.5"><i data-lucide="chevron-left" class="w-4 h-4"></i><span>ก่อนหน้า: ${prev.short}</span></button>` : '<div></div>'}
+                    <button onclick="navigateSection('pa_summary')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>กลับหน้า Dashboard</span></button>
+                    ${next ? `<button onclick="navigateSection('${next.id}')" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-kmsPurple-900 text-xs font-bold flex items-center gap-1.5"><span>ถัดไป: ${next.short}</span><i data-lucide="chevron-right" class="w-4 h-4"></i></button>` : '<div></div>'}
+                </div>`;
+        }
+
+        function renderPaSummaryReportHTML() {
+            const evidence = state.kmsRecords.filter(r => r.category !== 'news');
+            const linked = evidence.filter(r => r.link?.trim()).length;
+            const activeCats = TWELVE_TOPICS.filter(t => evidence.some(r => r.category === t.id)).length;
+            const maxItems = Math.max(1, ...TWELVE_TOPICS.map(t => evidence.filter(r => r.category === t.id).length));
+            const totalTeach = countTotalTeachPeriods();
+
+            return `
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-kmsPurple-800 to-kmsPurple-700 text-white"><p class="text-xs text-purple-200">เอกสารร่องรอยหลักฐานรวม</p><p class="text-2xl sm:text-3xl font-extrabold mt-1">${evidence.length} <span class="text-xs font-normal">รายการ</span></p></div>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><p class="text-xs text-amber-900 font-bold">แนบลิงก์ Drive / สื่อ</p><p class="text-2xl sm:text-3xl font-extrabold text-amber-700 mt-1">${linked} <span class="text-xs font-normal">รายการ</span></p></div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200"><p class="text-xs text-emerald-900 font-bold">ความครอบคลุมงาน</p><p class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">${activeCats} / ${TWELVE_TOPICS.length} <span class="text-xs font-normal">หัวข้อ</span></p></div>
+                        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200"><p class="text-xs text-kmsPurple-900 font-bold">ภาระงานสอน (2/2569)</p><p class="text-2xl sm:text-3xl font-extrabold text-kmsPurple-800 mt-1">${totalTeach} <span class="text-xs font-normal">คาบ/สัปดาห์</span></p></div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-purple-50/70 border border-purple-200 no-print">
+                        <span class="text-xs text-kmsPurple-900 font-semibold">คลิกที่ชื่อหัวข้อด้านล่างเพื่อเชื่อมโยงไปยังหน้าย่อยทั้ง 5 หมวดหมู่ได้ทันที</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="exportKmsCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> ส่งออก Excel (CSV)</button>
+                            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> พิมพ์รายงาน</button>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl border border-purple-200 bg-white space-y-3">
+                        <h3 class="text-sm sm:text-base font-bold text-kmsPurple-900 flex items-center gap-2"><i data-lucide="bar-chart-2" class="w-4 h-4 text-kmsPurple-700"></i><span>กราฟสรุปจำนวนเอกสารแยกตามหมวดหมู่และเมนูย่อยทั้ง 5 หมวด</span></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 pt-1">
+                            ${TWELVE_TOPICS.map(t => {
+                                const c = evidence.filter(r => r.category === t.id).length;
+                                return `<div onclick="navigateSection('${t.id}')" class="group cursor-pointer space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold text-slate-700 group-hover:text-kmsPurple-800 truncate">${t.icon} ${t.title}</span><span class="font-bold text-kmsPurple-800 shrink-0">${c} เอกสาร</span></div><div class="w-full h-2.5 bg-purple-100/70 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-kmsPurple-700 to-purple-500 rounded-full" style="width:${Math.round((c / maxItems) * 100)}%"></div></div></div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-purple-200">
+                        <table class="w-full border-collapse text-xs sm:text-sm">
+                            <thead><tr class="section-header-gradient text-white"><th class="p-2.5 border border-purple-600 text-left">หมวดหมู่และเมนูย่อยภาระงาน</th><th class="p-2.5 border border-purple-600 text-center w-28">จำนวนเอกสาร</th><th class="p-2.5 border border-purple-600 text-center w-28">แนบลิงก์แล้ว</th><th class="p-2.5 border border-purple-600 text-center w-32 no-print">เชื่อมโยงหน้า</th></tr></thead>
+                            <tbody class="divide-y divide-purple-100 bg-white">
+                                ${TWELVE_TOPICS.map(t => {
+                                    const items = evidence.filter(r => r.category === t.id);
+                                    return `<tr class="hover:bg-purple-50/40"><td class="p-2.5 border border-purple-100 font-semibold text-slate-800">${t.icon} ${t.title}</td><td class="p-2.5 border border-purple-100 text-center font-bold text-kmsPurple-800">${items.length}</td><td class="p-2.5 border border-purple-100 text-center font-bold text-amber-700">${items.filter(r => r.link?.trim()).length}</td><td class="p-2.5 border border-purple-100 text-center no-print"><button onclick="navigateSection('${t.id}')" class="px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-kmsPurple-900 text-xs font-semibold">เปิดหน้าย่อย</button></td></tr>`;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>`;
+        }
+
+        function setPrimaryDetailBtn(label, iconName, onClickFn, isSecondary = false) {
+            const btn = $('detailPrimaryActionBtn');
+            if (!label) {
+                btn.className = 'hidden';
+                btn.onclick = null;
+                return;
+            }
+            btn.className = isSecondary
+                ? 'px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1.5'
+                : 'px-3.5 py-2 rounded-xl bg-kmsGold-400 hover:bg-kmsGold-500 text-kmsPurple-950 text-xs font-bold shadow transition flex items-center gap-1';
+            btn.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i> ${label}`;
+            btn.onclick = onClickFn;
+        }
+
+        function navigateSection(sectionId) {
+            state.currentTopicId = sectionId || 'home';
+            try {
+                const url = new URL(window.location.href);
+                state.currentTopicId === 'home' ? url.searchParams.delete('page') : url.searchParams.set('page', state.currentTopicId);
+                window.history.replaceState({}, '', url);
+            } catch (e) {}
+
+            renderSidebarMenu();
+            document.querySelectorAll('.top-nav-btn').forEach(btn => {
+                btn.className = 'top-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-kmsPurple-900 hover:bg-purple-50 shrink-0 transition';
+            });
+            const activeTopBtn = $(`topNav-${state.currentTopicId}`);
+            if (activeTopBtn) {
+                activeTopBtn.className = 'top-nav-btn flex items-center gap-1.5 px-4 py-2 rounded-full bg-kmsPurple-700 text-white shadow-kms-pill shrink-0 transition';
+            }
+
+            if (state.currentTopicId === 'home') {
+                $('homeDashboardView').classList.remove('hidden');
+                $('topicDetailView').classList.add('hidden');
+                renderHomeViews();
+                lucide.createIcons();
+                return;
+            }
+
+            $('homeDashboardView').classList.add('hidden');
+            $('topicDetailView').classList.remove('hidden');
+            setPrimaryDetailBtn(null);
+
+            const topic = TWELVE_TOPICS.find(t => t.id === state.currentTopicId);
+            if (topic) {
+                $('detailIcon').textContent = topic.icon;
+                $('detailBadge').textContent = topic.groupTitle || 'Teacher KMS';
+                $('detailTitle').textContent = topic.title;
+                $('detailSubtitle').textContent = topic.desc;
+                if (topic.id === 'lesson_plan') {
+                    renderLessonPlansSection();
+                } else {
+                    renderTopicRecordsList(topic.id);
+                }
+            } else if (state.currentTopicId === 'timetable') {
+                $('detailIcon').textContent = '🗓️';
+                $('detailBadge').textContent = `${countTotalTeachPeriods()} คาบ/สัปดาห์`;
+                $('detailTitle').textContent = 'ตารางการสอน ภาคเรียนที่ 2 ปีการศึกษา 2569';
+                $('detailSubtitle').textContent = 'นางสาวพัชรา ทาเอื้อ • กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม';
+                setPrimaryDetailBtn('พิมพ์ตารางสอน', 'printer', () => window.print(), true);
+                $('detailContentBody').innerHTML = renderFullTimetableHTML();
+                renderTimetableAll();
+                switchView(state.activeTtView);
+            } else if (state.currentTopicId === 'pa_summary') {
+                $('detailIcon').textContent = '📊';
+                $('detailBadge').textContent = 'Dashboard ภาพรวม';
+                $('detailTitle').textContent = 'Dashboard สรุปผลการปฏิบัติงานและร่องรอยหลักฐาน 5 หมวดหมู่';
+                $('detailSubtitle').textContent = 'นางสาวพัชรา ทาเอื้อ • โรงเรียนนครสวรรค์ • เชื่อมโยงครบทั้ง 5 หมวดหมู่';
+                $('detailContentBody').innerHTML = renderPaSummaryReportHTML();
+            } else if (state.currentTopicId === 'profile') {
+                $('detailIcon').textContent = '👩‍🏫';
+                $('detailBadge').textContent = 'ข้อมูลครูผู้สอน';
+                $('detailTitle').textContent = 'ประวัติและข้อมูลครูผู้สอน';
+                $('detailSubtitle').textContent = 'นางสาวพัชรา ทาเอื้อ • โรงเรียนนครสวรรค์';
+                $('detailContentBody').innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-purple-50/60 border border-purple-200 space-y-2">
+                            <p><strong class="text-kmsPurple-900">ชื่อ - นามสกุล:</strong> นางสาวพัชรา ทาเอื้อ</p>
+                            <p><strong class="text-kmsPurple-900">ตำแหน่ง:</strong> ครูชำนาญการพิเศษ (คศ.3)</p>
+                            <p><strong class="text-kmsPurple-900">กลุ่มสาระการเรียนรู้:</strong> สังคมศึกษา ศาสนา และวัฒนธรรม</p>
+                            <p><strong class="text-kmsPurple-900">สถานศึกษา:</strong> โรงเรียนนครสวรรค์ สพม.นครสวรรค์</p>
+                            <p><strong class="text-kmsPurple-900">อีเมล:</strong> patchara.t@ns.ac.th</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
+                            <p><strong class="text-amber-900">รายวิชาที่สอน (2/2569):</strong> ส23105 (ม.3), ส22107 (ม.2), ส20232</p>
+                            <p><strong class="text-amber-900">ภาระงานสอน:</strong> ${countTotalTeachPeriods()} คาบสอน / สัปดาห์</p>
+                            <p><strong class="text-amber-900">กิจกรรมพัฒนาผู้เรียน:</strong> โฮมรูม, ชุมนุม, ลูกเสือ ม.2, ประชุม PLC กลุ่มสาระฯ</p>
+                            <p><a href="https://drive.google.com/drive/folders/1JzU4mtcXEM2ZDHTSdqS8wbbej-Ce7Mbs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-kmsPurple-800 font-bold underline mt-1">📁 โฟลเดอร์หลัก Google Drive</a></p>
+                        </div>
+                    </div>`;
+            } else if (state.currentTopicId === 'duties') {
+                $('detailIcon').textContent = '💼';
+                $('detailBadge').textContent = 'ภาระหน้าที่ 5 หมวดหมู่';
+                $('detailTitle').textContent = 'หมวดหมู่ภาระหน้าที่และงานครูทั้ง 5 หมวด';
+                $('detailSubtitle').textContent = 'คลิกเลือกแต่ละเมนูย่อยเพื่อดูร่องรอยหลักฐานการปฏิบัติงาน';
+                $('detailContentBody').innerHTML = `
+                    <div class="space-y-6">
+                        ${SIDEBAR_GROUPS.map(g => `
+                            <div class="space-y-3">
+                                <h3 class="text-sm sm:text-base font-bold text-kmsPurple-900 flex items-center gap-2 pb-1.5 border-b border-purple-200">
+                                    <i data-lucide="${g.icon}" class="w-4 h-4 text-kmsPurple-700"></i>
+                                    <span>${g.title}</span>
+                                </h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                                    ${g.items.map(t => `<div onclick="navigateSection('${t.id}')" class="p-4 rounded-2xl border border-purple-100 hover:border-kmsPurple-500 bg-purple-50/30 cursor-pointer transition"><span class="text-2xl">${t.icon}</span><h4 class="font-bold text-slate-800 mt-2 text-sm">${t.title}</h4><p class="text-xs text-slate-600 mt-1">${t.desc}</p></div>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>`;
+            }
+            lucide.createIcons();
+        }
+
+        function handleGlobalSearch() {
+            const q = ($('globalSearchInput')?.value || '').trim().toLowerCase();
+            if (!q) {
+                if (state.currentTopicId === 'search') navigateSection('home');
+                return;
+            }
+            state.currentTopicId = 'search';
+            $('homeDashboardView').classList.add('hidden');
+            $('topicDetailView').classList.remove('hidden');
+            $('detailIcon').textContent = '🔍';
+            $('detailBadge').textContent = 'ค้นหาข้อมูล';
+            $('detailTitle').textContent = `ผลการค้นหา: "${q}"`;
+            $('detailSubtitle').textContent = 'ค้นหาจากข้อมูลทั้งหมดในระบบ Teacher KMS';
+            setPrimaryDetailBtn(null);
+
+            const results = state.kmsRecords.filter(r => [r.title, r.desc, r.subject].some(v => v?.toLowerCase().includes(q)));
+            $('detailContentBody').innerHTML = results.length === 0
+                ? `<p class="text-sm text-slate-500 text-center py-8">ไม่พบข้อมูลที่ตรงกับคำค้นหา "${esc(q)}"</p>`
+                : `<div class="space-y-2.5">${results.map(r => {
+                    const t = TWELVE_TOPICS.find(x => x.id === r.category);
+                    return `<div onclick="navigateSection('${r.category === 'news' ? 'home' : r.category}')" class="p-3.5 rounded-xl border border-purple-100 hover:border-kmsPurple-500 bg-purple-50/30 cursor-pointer transition"><span class="text-[11px] font-bold text-kmsPurple-800">${t ? `${t.icon} ${t.title}` : '📢 ภาระงาน / ข่าวประชาสัมพันธ์'}</span><h4 class="text-sm font-bold text-slate-800 mt-0.5">${esc(r.title)}</h4>${r.desc ? `<p class="text-xs text-slate-600 mt-1">${esc(r.desc)}</p>` : ''}</div>`;
+                }).join('')}</div>`;
+            lucide.createIcons();
+        }
+
+        /* ============================================================================
+           7. EXPORT & UI HELPERS
+           ============================================================================ */
+        function copySubpageDirectLink(topicId) {
+            const directUrl = `${window.location.href.split('?')[0].split('#')[0]}?page=${topicId}`;
+            const fallbackCopy = () => {
+                const input = Object.assign(document.createElement('input'), { value: directUrl });
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast(`คัดลอกลิงก์หน้าย่อย (?page=${topicId}) เรียบร้อยแล้ว`);
+            };
+            navigator.clipboard?.writeText
+                ? navigator.clipboard.writeText(directUrl).then(() => showToast(`คัดลอกลิงก์หน้าย่อย (?page=${topicId}) เรียบร้อยแล้ว`)).catch(fallbackCopy)
+                : fallbackCopy();
+        }
+
+        function downloadFile(content, filename, type) {
+            const url = URL.createObjectURL(new Blob([content], { type }));
+            Object.assign(document.createElement('a'), { href: url, download: filename }).click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportKmsJSON() {
+            downloadFile(JSON.stringify(state.kmsRecords, null, 2), 'TeacherKMS_Patchara_Nakhonsawan.json', 'application/json');
+            showToast('สำรองข้อมูลไฟล์ JSON เรียบร้อยแล้ว');
+        }
+
+        function exportKmsCSV() {
+            const headers = ['หมวดหมู่', 'ชื่อเรื่อง/เอกสาร', 'รายวิชา/ระดับชั้น', 'วันที่/ภาคเรียน', 'รายละเอียด', 'ลิงก์หลักฐาน'];
+            const rows = state.kmsRecords.filter(r => r.category !== 'news').map(r => {
+                const t = TWELVE_TOPICS.find(x => x.id === r.category);
+                return [t ? t.title : r.category, r.title, r.subject || '', r.date || '', (r.desc || '').replace(/\r?\n/g, ' '), r.link || '']
+                    .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+            });
+            downloadFile('\uFEFF' + [headers.join(','), ...rows].join('\r\n'), 'รายงานร่องรอยหลักฐาน_PA_TSAR_พัชรา.csv', 'text/csv;charset=utf-8;');
+            showToast('ส่งออกไฟล์ Excel (CSV) เรียบร้อยแล้ว');
+        }
+
+        function showToast(msg) {
+            $('toastText').textContent = msg;
+            $('toast').classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => $('toast').classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        /* ============================================================================
+           8. GOOGLE DRIVE GALLERY & APPS SCRIPT CLOUD SYNC
+           ============================================================================ */
+        function getDriveImageUrl(fileId) {
+            if (!fileId) return '';
+            if (/^https?:\/\//i.test(fileId)) return fileId;
+            return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w800`;
+        }
+
+        function normalizeActivityAlbums(rawAlbums) {
+            if (!Array.isArray(rawAlbums)) return [];
+            return rawAlbums.map((alb, idx) => {
+                const rawImages = alb.images ?? alb.photos ?? alb.files ?? (alb.coverId ? [alb.coverId] : (alb.coverUrl ? [alb.coverUrl] : []));
+                const images = Array.isArray(rawImages)
+                    ? rawImages.map(img => typeof img === 'string' ? img : (img?.id || img?.fileId || img?.url || '')).filter(Boolean)
+                    : [];
+                const randomCover = images.length ? images[Math.floor(Math.random() * images.length)] : '';
+                const folderId = alb.id || alb.folderId;
+                return {
+                    id: String(folderId || ('album-' + idx)),
+                    name: String(alb.name || alb.title || alb.folderName || 'อัลบั้มกิจกรรม').trim(),
+                    url: String(alb.url || alb.link || (folderId ? `https://drive.google.com/drive/folders/${folderId}` : `https://drive.google.com/drive/folders/${ACTIVITY_ROOT_FOLDER_ID}`)),
+                    images,
+                    cover: randomCover
+                };
+            }).filter(a => a.name);
+        }
+
+        function randomizeActivityCovers() {
+            if (!state.activityAlbums.length) {
+                fetchActivityAlbumsFromCloud();
+                return;
+            }
+            state.activityAlbums.forEach(alb => {
+                if (alb.images?.length) {
+                    alb.cover = alb.images[Math.floor(Math.random() * alb.images.length)];
+                }
+            });
+            renderActivityAlbumsGrid();
+            showToast('สุ่มภาพหน้าปกอัลบั้มเรียบร้อยแล้ว');
+        }
+
+        function renderActivityAlbumsGrid() {
+            const grid = $('activityGalleryGrid');
+            if (!grid) return;
+
+            if (!state.activityAlbums.length) {
+                grid.innerHTML = `
+                    <a href="https://drive.google.com/drive/folders/${ACTIVITY_ROOT_FOLDER_ID}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-purple-200 overflow-hidden hover:shadow-md hover:border-kmsPurple-500 transition cursor-pointer bg-white flex flex-col">
+                        <div class="relative h-28 sm:h-32 bg-gradient-to-br from-amber-500 via-amber-400 to-yellow-500 overflow-hidden flex flex-col items-center justify-center text-white p-3">
+                            <i data-lucide="folder-open" class="w-11 h-11 text-white drop-shadow group-hover:scale-110 transition duration-300"></i>
+                            <span class="mt-1 px-2 py-0.5 rounded-full bg-black/25 text-[10px] font-semibold">โฟลเดอร์ Google Drive</span>
+                        </div>
+                        <div class="p-2.5 text-center bg-white flex-1 flex flex-col justify-center">
+                            <p class="text-xs font-bold text-slate-800 group-hover:text-kmsPurple-800 line-clamp-2 leading-snug">โฟลเดอร์ภาพกิจกรรมทั้งหมด</p>
+                            <p class="text-[10px] text-slate-500 mt-0.5">${state.activityAlbumsLoaded ? 'คลิกเปิดโฟลเดอร์หลักใน Drive' : 'กำลังโหลดรายชื่ออัลบั้ม...'}</p>
+                        </div>
+                    </a>`;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = state.activityAlbums.map(alb => {
+                const coverSrc = getDriveImageUrl(alb.cover);
+                const photoCount = alb.images?.length || 0;
+                return `
+                    <a href="${esc(alb.url)}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-purple-100 overflow-hidden hover:shadow-md hover:border-kmsPurple-500 transition cursor-pointer bg-white flex flex-col">
+                        <div class="relative h-28 sm:h-32 bg-gradient-to-br from-amber-500 via-purple-700 to-indigo-700 overflow-hidden flex items-center justify-center">
+                            ${coverSrc
+                                ? `<img src="${esc(coverSrc)}" alt="${esc(alb.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                   <div class="hidden flex-col items-center justify-center text-white"><i data-lucide="folder-open" class="w-11 h-11 text-kmsGold-300 drop-shadow"></i></div>`
+                                : `<div class="flex flex-col items-center justify-center text-white group-hover:scale-105 transition"><i data-lucide="folder-open" class="w-11 h-11 text-kmsGold-300 drop-shadow"></i></div>`
+                            }
+                            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-sm text-kmsGold-300 text-[10px] font-semibold flex items-center gap-1">
+                                <i data-lucide="folder" class="w-3 h-3"></i> โฟลเดอร์
+                            </span>
+                            ${photoCount > 0 ? `<span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-[10px] font-semibold">📷 ${photoCount} รูป</span>` : ''}
+                        </div>
+                        <div class="p-2.5 text-center bg-white flex-1 flex flex-col justify-center">
+                            <p class="text-xs font-bold text-slate-800 group-hover:text-kmsPurple-800 line-clamp-2 leading-snug flex items-center justify-center gap-1" title="${esc(alb.name)}">
+                                <i data-lucide="folder-open" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+                                <span>${esc(alb.name)}</span>
+                            </p>
+                        </div>
+                    </a>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function fetchViaJsonp(url) {
+            return new Promise((resolve, reject) => {
+                const cbName = '__gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => { cleanup(); reject(new Error('JSONP Timeout')); }, 12000);
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    script.remove();
+                }
+                window[cbName] = (payload) => { cleanup(); resolve(payload); };
+                script.onerror = () => { cleanup(); reject(new Error('JSONP Script Error')); };
+                script.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchJsonWithFallback(url) {
+            try {
+                const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const text = await res.text();
+                return JSON.parse(text);
+            } catch {
+                return await fetchViaJsonp(url);
+            }
+        }
+
+        let activityAlbumSyncInFlight = false;
+        async function fetchActivityAlbumsFromCloud() {
+            const baseUrl = ACTIVITY_API_URL || GAS_API_URL;
+            if (!baseUrl || activityAlbumSyncInFlight) return;
+            activityAlbumSyncInFlight = true;
+            try {
+                const sep = baseUrl.includes('?') ? '&' : '?';
+                const albumApiUrl = `${baseUrl}${sep}action=getAlbums&folderId=${ACTIVITY_ROOT_FOLDER_ID}&_=${Date.now()}`;
+                const data = await fetchJsonWithFallback(albumApiUrl);
+                const rawAlbums = data?.albums ?? data?.folders ?? data?.activityAlbums ?? (Array.isArray(data) ? data : null);
+                if (Array.isArray(rawAlbums)) {
+                    state.activityAlbums = normalizeActivityAlbums(rawAlbums);
+                }
+            } catch (err) {
+                console.error('Album Sync Error:', err);
+            } finally {
+                activityAlbumSyncInFlight = false;
+                state.activityAlbumsLoaded = true;
+                renderActivityAlbumsGrid();
+            }
+        }
+
+        function normalizeTimetableFromSheet(rawTimetable) {
+            const normalized = createEmptyTimetable();
+            if (!rawTimetable) return normalized;
+
+            const dayMap = {
+                'mon': 'mon', 'monday': 'mon', 'จันทร์': 'mon', 'วันจันทร์': 'mon', 'จ.': 'mon', '1': 'mon',
+                'tue': 'tue', 'tuesday': 'tue', 'อังคาร': 'tue', 'วันอังคาร': 'tue', 'อ.': 'tue', '2': 'tue',
+                'wed': 'wed', 'wednesday': 'wed', 'พุธ': 'wed', 'วันพุธ': 'wed', 'พ.': 'wed', '3': 'wed',
+                'thu': 'thu', 'thursday': 'thu', 'พฤหัสบดี': 'thu', 'วันพฤหัสบดี': 'thu', 'พฤ.': 'thu', '4': 'thu',
+                'fri': 'fri', 'friday': 'fri', 'ศุกร์': 'fri', 'วันศุกร์': 'fri', 'ศ.': 'fri', '5': 'fri'
+            };
+
+            const resolveDay = (val) => val == null ? null : (dayMap[String(val).trim().toLowerCase()] || null);
+            const resolvePeriod = (val) => {
+                if (val == null) return null;
+                const match = String(val).match(/\d+/);
+                return match ? Number(match[0]) : null;
+            };
+            const inferType = (code, rawType) => {
+                const t = String(rawType || '').trim().toLowerCase();
+                if (['teach', 'activity', 'free'].includes(t)) return t;
+                return /^(โฮมรูม|ชุมนุม|ลูกเสือ|ประชุม|plc|กิจกรรม)/i.test(String(code || '').trim()) ? 'activity' : 'teach';
+            };
+
+            const assignSlot = (dayKey, periodNum, slotObj) => {
+                if (!dayKey || periodNum === null || !slotObj) return;
+                const isStr = typeof slotObj === 'string';
+                const code = (isStr ? slotObj : String(slotObj.code ?? slotObj.subjectCode ?? slotObj.subject ?? slotObj['รหัสวิชา'] ?? '')).trim();
+                if (!code) return;
+                const type = inferType(code, isStr ? null : (slotObj.type ?? slotObj['ประเภท']));
+                if (type !== 'free') {
+                    normalized[dayKey][periodNum] = {
+                        code,
+                        className: isStr ? '' : String(slotObj.className ?? slotObj.class ?? slotObj.grade ?? slotObj['ระดับชั้น'] ?? slotObj['ห้องเรียนชั้น'] ?? '').trim(),
+                        room: isStr ? '' : String(slotObj.room ?? slotObj.roomNumber ?? slotObj['ห้อง'] ?? slotObj['ห้องเรียน'] ?? '').trim(),
+                        type
+                    };
+                }
+            };
+
+            if (Array.isArray(rawTimetable)) {
+                rawTimetable.forEach(row => {
+                    if (row && typeof row === 'object') {
+                        assignSlot(
+                            resolveDay(row.day ?? row.dayKey ?? row.weekday ?? row['วัน']),
+                            resolvePeriod(row.period ?? row.periodNum ?? row.slot ?? row['คาบ']),
+                            row
+                        );
+                    }
+                });
+            } else if (typeof rawTimetable === 'object') {
+                Object.entries(rawTimetable).forEach(([rawDay, periodsObj]) => {
+                    const dayKey = resolveDay(rawDay);
+                    if (dayKey && periodsObj && typeof periodsObj === 'object') {
+                        Object.entries(periodsObj).forEach(([rawPeriod, slot]) => {
+                            assignSlot(dayKey, resolvePeriod(rawPeriod), slot);
+                        });
+                    }
+                });
+            }
+            return normalized;
+        }
+
+        function mapCategoryId(rawCat) {
+            if (!rawCat) return 'lesson_plan';
+            const val = String(rawCat).trim();
+            const lower = val.toLowerCase();
+            if (lower === 'news' || TWELVE_TOPICS.some(t => t.id === lower)) return lower;
+            if (lower.includes('ข่าว') || lower.includes('ประชาสัมพันธ์') || lower.includes('news')) return 'news';
+            if (lower.includes('อบรม') || lower.includes('สัมมนา') || lower.includes('ศึกษาดูงาน') || lower.includes('พัฒนาตนเอง')) return 'self_dev';
+            if (lower.includes('รายงานผลการปฏิบัติงาน') || lower.includes('ผลการพัฒนาผู้เรียน')) return 'performance_report';
+            const found = TWELVE_TOPICS.find(t => t.title.includes(val) || val.includes(t.title.replace(/^\d+\.\s*/, '')));
+            return found ? found.id : lower;
+        }
+
+        function normalizeKmsRecords(rawRecords) {
+            if (!Array.isArray(rawRecords)) return [];
+            return rawRecords.map((r, idx) => ({
+                id: String(r.id || r.ID || ('kms-sheet-' + idx)),
+                category: mapCategoryId(r.category ?? r.Category ?? r['หมวดหมู่'] ?? r['ด้าน']),
+                title: String(r.title ?? r.Title ?? r['ชื่อเรื่อง'] ?? r['ชื่อเอกสาร'] ?? '').trim(),
+                date: String(r.date ?? r.Date ?? r['วันที่'] ?? '').trim(),
+                subject: String(r.subject ?? r.Subject ?? r['รายวิชา'] ?? r['ระดับชั้น'] ?? '').trim(),
+                desc: String(r.desc ?? r.description ?? r.Desc ?? r['รายละเอียด'] ?? '').trim(),
+                link: String(r.link ?? r.url ?? r.Link ?? r['ลิงก์'] ?? r['ลิงก์หลักฐาน'] ?? '').trim()
+            })).filter(r => r.title);
+        }
+
+        function normalizeDailyTasks(rawTasks) {
+            if (!Array.isArray(rawTasks)) return [];
+            return rawTasks.map((t, idx) => ({
+                id: String(t.id || ('ns-sheet-' + idx)),
+                category: mapCategoryId(t.category ?? t['หมวดหมู่']),
+                title: String(t.title ?? t['ชื่อเรื่อง'] ?? '').trim(),
+                date: String(t.date ?? t['วันที่'] ?? formatDateISO(TODAY)).slice(0, 10),
+                time: String(t.time ?? t['เวลา'] ?? '').trim(),
+                subject: String(t.subject ?? t['รายวิชา'] ?? '').trim(),
+                status: ['pending', 'in_progress', 'completed'].includes(t.status) ? t.status : 'pending',
+                notes: String(t.notes ?? t.desc ?? t['รายละเอียด'] ?? '').trim(),
+                link: String(t.link ?? t['ลิงก์'] ?? '').trim()
+            })).filter(t => t.title);
+        }
+
+        function applyCloudPayload(data) {
+            if (!data || typeof data !== 'object') return false;
+            const rawRecords = data.kmsRecords ?? data.records ?? data.data ?? (Array.isArray(data) ? data : null);
+            const rawTimetable = data.timetable ?? data.Timetable ?? data.schedule;
+            const rawTasks = data.dailyTasks ?? data.tasks;
+            const rawAlbums = data.albums ?? data.activityAlbums ?? data.folders;
+
+            if (data.status === 'success' || rawTimetable !== undefined || rawRecords !== null || rawTasks !== undefined || Array.isArray(rawAlbums)) {
+                if (Array.isArray(rawRecords)) state.kmsRecords = normalizeKmsRecords(rawRecords);
+                if (rawTimetable !== undefined) state.timetableData = normalizeTimetableFromSheet(rawTimetable);
+                if (Array.isArray(rawTasks)) state.ttTasks = normalizeDailyTasks(rawTasks);
+                if (Array.isArray(rawAlbums)) {
+                    state.activityAlbums = normalizeActivityAlbums(rawAlbums);
+                    state.activityAlbumsLoaded = true;
+                }
+
+                saveStorage();
+                navigateSection(state.currentTopicId);
+                showToast('ซิงค์ข้อมูลจาก Google Sheets สำเร็จ!');
+                return true;
+            }
+            return false;
+        }
+
+        async function syncFromGoogleCloud() {
+            if (!GAS_API_URL) return;
+            try {
+                showToast('กำลังซิงค์ข้อมูลจาก Google Sheets...');
+                const sep = GAS_API_URL.includes('?') ? '&' : '?';
+                const data = await fetchJsonWithFallback(`${GAS_API_URL}${sep}action=getAll&_=${Date.now()}`);
+                if (!applyCloudPayload(data)) {
+                    showToast('รูปแบบข้อมูลจาก Google Sheets ไม่ตรงตามที่กำหนด');
+                }
+            } catch (err) {
+                console.error('Google Sync Error:', err);
+                showToast("ไม่สามารถเชื่อมต่อ Google Sheets ได้ (ตรวจสอบสิทธิ์การเผยแพร่เป็น 'ทุกคน')");
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStorage();
+            const page = new URLSearchParams(window.location.search).get('page') || 'home';
+            navigateSection(page);
+
+            loadLessonPlansData(false).then(() => renderSidebarMenu());
+            if (GAS_API_URL) {
+                syncFromGoogleCloud();
+            } else if (ACTIVITY_API_URL) {
+                fetchActivityAlbumsFromCloud();
+            }
+            if (ACTIVITY_API_URL || GAS_API_URL) {
+                window.setInterval(() => {
+                    if (document.visibilityState === 'visible') fetchActivityAlbumsFromCloud();
+                }, 60000);
+                window.addEventListener('focus', fetchActivityAlbumsFromCloud);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'visible') fetchActivityAlbumsFromCloud();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
